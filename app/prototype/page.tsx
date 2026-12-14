@@ -9,6 +9,7 @@ const experiences = [
   { href: "/watch", title: "Apple Watch", sub: "6 screens" },
   { href: "/coach", title: "Coach dashboard", sub: "iPad · 2 screens" },
   { href: "/", title: "Website", sub: "Home, event and checkout" },
+  { href: "/prototype/components", title: "Components", sub: "Shared UI from Figma" },
 ];
 
 export default function PrototypeHub() {

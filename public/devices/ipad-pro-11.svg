@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1242" height="882" viewBox="0 0 1242 882" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Device/iPad Pro 11 landscape">
+<path id="Bezel" d="M1198 0C1222.3 3.2213e-06 1242 19.6995 1242 44V838C1242 862.301 1222.3 882 1198 882H44C19.6995 882 1.04706e-07 862.301 0 838V44C1.07605e-05 19.6995 19.6995 7.20767e-07 44 0H1198ZM44 24C32.9543 24 24 32.9543 24 44V838C24 849.046 32.9543 858 44 858H1198C1209.05 858 1218 849.046 1218 838V44C1218 32.9543 1209.05 24 1198 24H44Z" fill="#080809"/>
+<rect id="Rim" x="1.5" y="1.5" width="1239" height="879" rx="42.5" stroke-width="3" stroke="url(#paint0_linear_0_10)"/>
+<circle id="Ellipse" cx="621" cy="12" r="4" fill="#1E1E20"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_10" x1="0" y1="441" x2="1242" y2="441" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B8B8BC"/>
+<stop offset="0.5" stop-color="#6E6E72"/>
+<stop offset="1" stop-color="#B8B8BC"/>
+</linearGradient>
+</defs>
+</svg>

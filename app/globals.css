@@ -70,6 +70,45 @@
   }
 }
 
+/* ---------- Device frames ---------- */
+.phone-stage, .ipad-stage {
+  min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  background: var(--bg-sunken); overflow: hidden;
+}
+.phone-scale { width: calc(426px * var(--s, 1)); height: calc(898px * var(--s, 1)); }
+.phone-device { position: relative; width: 426px; height: 898px; transform: scale(var(--s, 1)); transform-origin: top left; }
+.phone-screen {
+  position: absolute; left: 12px; top: 12px; width: 402px; height: 874px; border-radius: 55px;
+  overflow: hidden; background: var(--bg-canvas); --home-indicator: 34px; isolation: isolate;
+}
+.phone-scroll { height: 100%; overflow-y: auto; padding-top: 54px; padding-bottom: 120px; scrollbar-width: none; }
+.phone-scroll::-webkit-scrollbar { display: none; }
+.phone-bezel { position: absolute; top: 0; left: -3px; width: 432px; height: 898px; max-width: none; pointer-events: none; z-index: 40; }
+
+@media (max-width: 499.98px) {
+  .phone-stage { display: block; background: var(--bg-canvas); }
+  .phone-scale, .phone-device { width: 100%; height: 100dvh; transform: none; }
+  .phone-screen {
+    position: relative; inset: 0; width: 100%; height: 100dvh; border-radius: 0;
+    --home-indicator: env(safe-area-inset-bottom, 0px);
+  }
+  .phone-scroll { padding-top: env(safe-area-inset-top, 0px); }
+  .phone-bezel, .phone-screen .device-chrome { display: none; }
+}
+
+.ipad-scale { width: calc(1242px * var(--s, 1)); height: calc(882px * var(--s, 1)); }
+.ipad-device { position: relative; width: 1242px; height: 882px; transform: scale(var(--s, 1)); transform-origin: top left; }
+.ipad-screen { position: absolute; left: 24px; top: 24px; width: 1194px; height: 834px; border-radius: 20px; overflow: hidden; background: var(--bg-canvas); }
+.ipad-bezel { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
+
+/* Real tablets (touch, ≥1024px): drop the frame and fill the screen. */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .ipad-stage { display: block; background: var(--bg-canvas); }
+  .ipad-scale, .ipad-device { width: 100%; height: 100dvh; transform: none; }
+  .ipad-screen { position: relative; inset: 0; width: 100%; height: 100dvh; border-radius: 0; }
+  .ipad-bezel { display: none; }
+}
+
 html { -webkit-text-size-adjust: 100%; }
 body {
   background: var(--bg-canvas);

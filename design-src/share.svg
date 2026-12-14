@@ -1,0 +1,11 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="24" height="24" fill="#F5F5F5"/>
+<g id="UI components">
+<path d="M-872 -38C-872 -39.1046 -871.105 -40 -870 -40H686C687.105 -40 688 -39.1046 688 -38V742C688 743.105 687.105 744 686 744H-870C-871.105 744 -872 743.105 -872 742V-38Z" fill="white"/>
+<path d="M-870 -40V-39H686V-40V-41H-870V-40ZM688 -38H687V742H688H689V-38H688ZM686 744V743H-870V744V745H686V744ZM-872 742H-871V-38H-872H-873V742H-872ZM-870 744V743C-870.552 743 -871 742.552 -871 742H-872H-873C-873 743.657 -871.657 745 -870 745V744ZM688 742H687C687 742.552 686.552 743 686 743V744V745C687.657 745 689 743.657 689 742H688ZM686 -40V-39C686.552 -39 687 -38.5523 687 -38H688H689C689 -39.6568 687.657 -41 686 -41V-40ZM-870 -40V-41C-871.657 -41 -873 -39.6569 -873 -38H-872H-871C-871 -38.5523 -870.552 -39 -870 -39V-40Z" fill="black" fill-opacity="0.1"/>
+<g id="Icon/share">
+<path id="Vector" d="M12 3.5V14.5M16 7L12 3.5L8 7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#1A1712"/>
+<path id="Vector_2" d="M6.5 11H5.5V20.5H18.5V11H17.5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#1A1712"/>
+</g>
+</g>
+</svg>

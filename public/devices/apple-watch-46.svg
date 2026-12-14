@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="256" height="598" viewBox="0 0 256 598" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Device/Apple Watch 46mm">
+<rect id="Band" x="34" width="180" height="170" rx="36" fill="#1E241B"/>
+<rect id="Band_2" x="34" y="428" width="180" height="170" rx="36" fill="#1E241B"/>
+<path id="Case" d="M178 150C216.66 150 248 181.34 248 220V378C248 416.66 216.66 448 178 448H70C31.3401 448 0 416.66 0 378V220C2.12634e-06 181.34 31.3401 150 70 150H178ZM64 175C39.6995 175 20 194.699 20 219V379C20 403.301 39.6995 423 64 423H184C208.301 423 228 403.301 228 379V219C228 194.699 208.301 175 184 175H64Z" fill="url(#paint0_linear_0_15)"/>
+<path id="Bezel" d="M178 158C212.242 158 240 185.758 240 220V378C240 412.242 212.242 440 178 440H70C35.7583 440 8 412.242 8 378V220C8 185.758 35.7583 158 70 158H178ZM64 175C39.6995 175 20 194.699 20 219V379C20 403.301 39.6995 423 64 423H184C208.301 423 228 403.301 228 379V219C228 194.699 208.301 175 184 175H64Z" fill="#080809"/>
+<rect id="Digital Crown" x="244" y="222" width="12" height="46" rx="5" fill="url(#paint1_linear_0_15)"/>
+<rect id="Side button" x="246" y="300" width="6" height="62" rx="3" fill="#2C2C2E"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_15" x1="0" y1="299" x2="248" y2="299" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3B3B3D"/>
+<stop offset="0.5" stop-color="#1C1C1F"/>
+<stop offset="1" stop-color="#3B3B3D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_15" x1="244" y1="245" x2="256" y2="245" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5A5A5E"/>
+<stop offset="1" stop-color="#2C2C2E"/>
+</linearGradient>
+</defs>
+</svg>
