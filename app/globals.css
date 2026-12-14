@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
+/* Delhi 2032 tokens — confirmed against Figma variables (Primitives / Semantic) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #f5f4f1;
+  --bg-surface: #ffffff;
+  --bg-sunken: #eceae5;
+  --bg-inverse: #222e1d;
+  --border-subtle: #e2dfd8;
+  --text-primary: #1a1712;
+  --text-secondary: #76726a;
+  --text-tertiary: #968e80;
+  --text-on-color: #ffffff;
+  --text-on-brand: #1a1712;
+  --accent-brand: #f9af1c;
+  --accent-primary: #ed1c24;
+  --accent-live: #ed1c24;
+  --accent-success: #009444;
+
+  --sport-athletics: #9f383f;
+  --sport-swimming: #204c79;
+  --sport-badminton: #009444;
+  --sport-hockey: #222e1d;
+  --sport-wrestling: #ed1c24;
+
+  --medal-gold: #f9af1c;
+  --medal-silver: #c9c7c2;
+  --medal-bronze: #c27a3a;
+
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Inter", sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-sunken: var(--bg-sunken);
+  --color-inverse: var(--bg-inverse);
+  --color-subtle: var(--border-subtle);
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-secondary);
+  --color-ink-3: var(--text-tertiary);
+  --color-brand: var(--accent-brand);
+  --color-live: var(--accent-primary);
+  --color-success: var(--accent-success);
+  --font-sans: var(--font-system);
+  --font-rounded: var(--font-rounded);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  .t-display-l { font-weight: 700; font-size: 34px; line-height: 41px; letter-spacing: -0.6px; }
+  .t-display-m { font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.4px; }
+  .t-title-1 { font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: -0.3px; }
+  .t-title-2 { font-weight: 600; font-size: 20px; line-height: 25px; letter-spacing: -0.3px; }
+  .t-headline { font-weight: 600; font-size: 17px; line-height: 22px; letter-spacing: -0.4px; }
+  .t-body { font-weight: 400; font-size: 17px; line-height: 22px; letter-spacing: -0.4px; }
+  .t-subhead { font-weight: 400; font-size: 15px; line-height: 20px; letter-spacing: -0.2px; }
+  .t-subhead-strong { font-weight: 600; font-size: 15px; line-height: 20px; letter-spacing: -0.2px; }
+  .t-footnote { font-weight: 400; font-size: 13px; line-height: 18px; letter-spacing: -0.1px; }
+  .t-caption { font-weight: 500; font-size: 12px; line-height: 16px; }
+  .t-num-m { font-weight: 600; font-size: 22px; line-height: 28px; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
+  .t-num-xl { font-weight: 700; font-size: 48px; line-height: 52px; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .t-web-display { font-weight: 700; font-size: 44px; line-height: 48px; letter-spacing: -2px; }
+  .t-web-h2 { font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -1px; }
+  .t-web-h3 { font-weight: 600; font-size: 22px; line-height: 28px; letter-spacing: -0.3px; }
+  .t-web-body { font-weight: 400; font-size: 18px; line-height: 28px; letter-spacing: -0.2px; }
+  @media (min-width: 768px) {
+    .t-web-display { font-size: 72px; line-height: 76px; }
+    .t-web-h2 { font-size: 40px; line-height: 46px; }
   }
 }
 
+html { -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-system);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
