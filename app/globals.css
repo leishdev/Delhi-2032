@@ -79,10 +79,14 @@
 .phone-device { position: relative; width: 426px; height: 898px; transform: scale(var(--s, 1)); transform-origin: top left; }
 .phone-screen {
   position: absolute; left: 12px; top: 12px; width: 402px; height: 874px; border-radius: 55px;
-  overflow: hidden; background: var(--bg-canvas); --home-indicator: 34px; isolation: isolate;
+  overflow: hidden; background: var(--bg-canvas); --home-indicator: 34px; --status-h: 54px; isolation: isolate;
 }
-.phone-scroll { height: 100%; overflow-y: auto; padding-top: 54px; padding-bottom: 120px; scrollbar-width: none; }
+.phone-scroll { height: 100%; overflow-y: auto; padding-top: var(--status-h); padding-bottom: calc(96px + var(--home-indicator)); scrollbar-width: none; }
 .phone-scroll::-webkit-scrollbar { display: none; }
+.phone-scroll[data-bare] { padding-bottom: 0; }
+/* Full-bleed heroes run under the status bar */
+.bleed-top { margin-top: calc(-1 * var(--status-h)); }
+.phone-screen:has([data-hero-dark]) .status-bar { filter: invert(1); }
 .phone-bezel { position: absolute; top: 0; left: -3px; width: 432px; height: 898px; max-width: none; pointer-events: none; z-index: 40; }
 
 @media (max-width: 499.98px) {
@@ -90,9 +94,8 @@
   .phone-scale, .phone-device { width: 100%; height: 100dvh; transform: none; }
   .phone-screen {
     position: relative; inset: 0; width: 100%; height: 100dvh; border-radius: 0;
-    --home-indicator: env(safe-area-inset-bottom, 0px);
+    --home-indicator: env(safe-area-inset-bottom, 0px); --status-h: env(safe-area-inset-top, 0px);
   }
-  .phone-scroll { padding-top: env(safe-area-inset-top, 0px); }
   .phone-bezel, .phone-screen .device-chrome { display: none; }
 }
 

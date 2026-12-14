@@ -1,8 +1,14 @@
-import { PhoneFrame } from "@/components/device-frames";
-import { athleteTabs, TabBar } from "@/components/tab-bar";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { AppShell } from "@/components/fan/shell";
 
-export const metadata = { title: "Athlete app" };
+export const metadata: Metadata = { title: "Athlete app" };
 
 export default function AthleteLayout({ children }: { children: React.ReactNode }) {
-  return <PhoneFrame overlay={<TabBar tabs={athleteTabs} label="Athlete app" />}>{children}</PhoneFrame>;
+  // The shell reads the pathname, so it renders on the client for not-yet-known dynamic segments.
+  return (
+    <Suspense>
+      <AppShell app="athlete">{children}</AppShell>
+    </Suspense>
+  );
 }

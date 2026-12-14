@@ -20,7 +20,7 @@ export function StatusBar({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
     <div
       aria-hidden="true"
-      className={`device-chrome pointer-events-none absolute inset-x-0 top-0 z-30 flex h-[54px] items-center justify-between pt-[14px] pr-8 pl-10 ${tone === "light" ? "invert" : ""}`}
+      className={`status-bar device-chrome pointer-events-none absolute inset-x-0 top-0 z-30 flex h-[54px] items-center justify-between pt-[14px] pr-8 pl-10 ${tone === "light" ? "invert" : ""}`}
     >
       <span className="t-headline">9:41</span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -42,7 +42,7 @@ export function HomeIndicator() {
  * iPhone 16 Pro (30:197): 426×898 bezel, 402×874 screen at (12,12), radius 55.
  * Under 500px wide the frame disappears and the screen fills the real phone.
  */
-export function PhoneFrame({ children, overlay }: { children: ReactNode; overlay?: ReactNode }) {
+export function PhoneFrame({ children, overlay, bare }: { children: ReactNode; overlay?: ReactNode; bare?: boolean }) {
   const s = useFit(426, 898);
   return (
     <div className="phone-stage">
@@ -50,7 +50,7 @@ export function PhoneFrame({ children, overlay }: { children: ReactNode; overlay
         <div className="phone-device">
           <div className="phone-screen">
             <StatusBar />
-            <div className="phone-scroll" id="screen-scroll">{children}</div>
+            <div className="phone-scroll" id="screen-scroll" data-bare={bare || undefined}>{children}</div>
             {overlay}
             <HomeIndicator />
           </div>

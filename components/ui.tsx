@@ -106,7 +106,7 @@ export function SegmentedControl<T extends string>({
   options, value, onChange, label,
 }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex rounded-[12px] bg-sunken p-[2px]">
+    <div role="radiogroup" aria-label={label} className="flex rounded-[12px] bg-sunken p-[3px]">
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -117,8 +117,8 @@ export function SegmentedControl<T extends string>({
             aria-checked={on}
             onClick={() => onChange(o.value)}
             className={cx(
-              "t-subhead-strong min-h-[32px] flex-1 rounded-[9px] px-2 transition-[background,box-shadow] duration-200 ease-out",
-              on ? "bg-surface shadow-[0_1px_3px_rgba(26,20,13,0.12)]" : "text-ink",
+              "t-footnote min-h-[34px] flex-1 rounded-[9px] px-2 py-2 transition-[background,box-shadow] duration-200 ease-out",
+              on ? "bg-surface font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.08)]" : "text-ink",
             )}
           >
             {o.label}
@@ -130,7 +130,10 @@ export function SegmentedControl<T extends string>({
 }
 
 /* Toggle — iOS switch, green when on. */
-export function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+export function Toggle({
+  checked, onChange, label, size = "md",
+}: { checked: boolean; onChange: (v: boolean) => void; label: string; size?: "md" | "sm" }) {
+  const sm = size === "sm"; // 46×28 in the Wayfinding chip, 51×31 elsewhere
   return (
     <button
       type="button"
@@ -139,14 +142,16 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cx(
-        "relative inline-flex h-[31px] w-[51px] shrink-0 items-center rounded-full p-[2px] transition-colors duration-200 ease-out",
+        "relative inline-flex shrink-0 items-center rounded-full p-[2px] transition-colors duration-200 ease-out",
+        sm ? "h-7 w-[46px]" : "h-[31px] w-[51px]",
         checked ? "bg-success" : "bg-[#e2dfd8]",
       )}
     >
       <span
         className={cx(
-          "size-[27px] rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.15)] transition-transform duration-200 ease-out",
-          checked && "translate-x-5",
+          "rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.15)] transition-transform duration-200 ease-out",
+          sm ? "size-6" : "size-[27px]",
+          checked && (sm ? "translate-x-[18px]" : "translate-x-5"),
         )}
       />
     </button>
@@ -169,12 +174,12 @@ export function DateStrip({
             aria-checked={on}
             onClick={() => onChange(d.id)}
             className={cx(
-              "flex h-16 w-[52px] flex-col items-center justify-center gap-[2px] rounded-[18px] font-semibold transition-colors duration-200",
-              on && "bg-inverse",
+              "flex h-[62px] w-[54px] flex-col items-center justify-center gap-[2px] rounded-[16px] transition-colors duration-200",
+              on ? "bg-inverse text-white" : "text-ink",
             )}
           >
-            <span className={cx("text-[11px] leading-[13px] tracking-[0.6px] uppercase", on ? "text-brand" : "text-ink-2")}>{d.day}</span>
-            <span className={cx("text-[22px] leading-7 tracking-[-0.2px] tabular-nums", on ? "text-white" : "text-ink")}>{d.date}</span>
+            <span className={cx("t-footnote", !on && "text-ink-2")}>{d.day}</span>
+            <span className="t-headline tabular-nums">{d.date}</span>
           </button>
         );
       })}
@@ -219,9 +224,48 @@ export function LargeTitle({ children, trailing }: { children: ReactNode; traili
 /* Section header (Title 2) with optional "See all" link in red. */
 export function SectionHeader({ title, href, linkLabel = "See all" }: { title: string; href?: string; linkLabel?: string }) {
   return (
-    <div className="flex items-baseline justify-between px-4 pt-6 pb-2">
+    <div className="flex items-center justify-between px-1">
       <h2 className="t-title-2">{title}</h2>
       {href && <Link href={href} className="t-subhead text-live">{linkLabel}</Link>}
+    </div>
+  );
+}
+
+/* Round icon button — 40px white circle, 20px icon (back, share, search); 44px hit area. */
+export function IconButton({
+  icon, label, href, onClick, size = 40, tone = "surface",
+}: { icon: Parameters<typeof Icon>[0]["name"]; label: string; href?: string; onClick?: () => void; size?: number; tone?: "surface" | "sunken" }) {
+  const cls = "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-150 active:scale-95";
+  const inner = (
+    <span className={cx("flex items-center justify-center rounded-full text-ink", tone === "sunken" ? "bg-sunken" : "bg-surface")} style={{ width: size, height: size }}>
+      <Icon name={icon} size={20} />
+    </span>
+  );
+  return href ? (
+    <Link href={href} aria-label={label} className={cls}>{inner}</Link>
+  ) : (
+    <button type="button" aria-label={label} onClick={onClick} className={cls}>{inner}</button>
+  );
+}
+
+/* Screen body — 16px side margins, 8px top, sections 24px apart. */
+export function Screen({ children, gap = 24, className }: { children: ReactNode; gap?: number; className?: string }) {
+  return <div className={cx("flex flex-col px-4 pt-2", className)} style={{ gap }}>{children}</div>;
+}
+export function Section({ title, href, linkLabel, children }: { title: string; href?: string; linkLabel?: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-2.5">
+      <SectionHeader title={title} href={href} linkLabel={linkLabel} />
+      {children}
+    </section>
+  );
+}
+
+/* Toast — appears just above the tab bar. */
+export function Toast({ message }: { message: string | null }) {
+  return (
+    <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-[calc(96px+var(--home-indicator,0px))] z-30 flex justify-center">
+      {message && <span className="t-subhead-strong rounded-full bg-inverse px-4 py-2.5 text-white shadow-[0_8px_24px_rgba(26,20,13,0.18)]">{message}</span>}
     </div>
   );
 }
