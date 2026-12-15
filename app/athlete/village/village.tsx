@@ -24,7 +24,7 @@ export function Village() {
                 <h2 className="t-title-1">Readiness</h2>
                 <p className="t-subhead text-ink-2">{r.note}</p>
               </div>
-              <p className="t-num-xl" aria-label={`${r.score} out of 100`}><CountUp value={r.score} /></p>
+              <p className="t-num-xl"><CountUp value={r.score} /><span className="sr-only"> out of 100</span></p>
             </div>
             <div role="meter" aria-label="Readiness" aria-valuemin={0} aria-valuemax={100} aria-valuenow={r.score} className="h-2 overflow-hidden rounded-full bg-sunken">
               <div className="grow-x h-full rounded-full bg-success" style={{ width: `${r.score}%` }} />

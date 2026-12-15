@@ -55,7 +55,7 @@ export default function Squad() {
                   <td className="t-subhead py-3 whitespace-nowrap narrow:hidden">{a.slot}</td>
                   <td className={`t-subhead-strong py-3 whitespace-nowrap ${toneClass[a.tone]}`}>{a.status}</td>
                   <td className="t-subhead-strong py-3 pr-5 text-right">
-                    {a.ready ?? <span aria-label="No reading">—</span>}
+                    {a.ready ?? <><span aria-hidden="true">—</span><span className="sr-only">No reading</span></>}
                   </td>
                 </tr>
               ))}

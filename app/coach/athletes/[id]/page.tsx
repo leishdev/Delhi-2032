@@ -46,9 +46,9 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
               <span
                 className={`pop t-title-1 flex size-14 shrink-0 items-center justify-center rounded-full ${medalColor[a.result.place] ? "text-white" : "bg-sunken text-ink"}`}
                 style={{ background: medalColor[a.result.place] }}
-                aria-label={medalName[a.result.place] ? `${medalName[a.result.place]}, place ${a.result.place}` : `Place ${a.result.place}`}
               >
-                {a.result.place}
+                <span aria-hidden="true">{a.result.place}</span>
+                <span className="sr-only">{medalName[a.result.place] ? `${medalName[a.result.place]}, place ${a.result.place}` : `Place ${a.result.place}`}</span>
               </span>
               <div>
                 <p className="t-num-xl"><CountUp value={a.result.mark} /></p>

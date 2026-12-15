@@ -134,8 +134,8 @@ export function SegmentedControl<T extends string>({
             aria-checked={on}
             onClick={() => onChange(o.value)}
             className={cx(
-              "t-subhead-strong relative min-h-10 flex-1 rounded-[10px] px-2 transition-colors duration-200 ease-[var(--ease)]",
-              on ? "text-ink" : "text-ink-2",
+              "t-subhead relative min-h-10 flex-1 rounded-[10px] px-2 text-ink transition-[font-weight] duration-200 ease-[var(--ease)]",
+              on && "font-semibold",
             )}
           >
             {o.label}
