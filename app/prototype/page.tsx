@@ -21,10 +21,10 @@ export default function PrototypeHub() {
       <h1 className="t-web-display mt-8">Delhi 2032</h1>
       <p className="t-web-body mt-3 max-w-2xl text-ink-2">One Games for fans, athletes and coaches. Everything is clickable, and your choices are saved in this browser.</p>
       <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {experiences.map((e) => (
+        {experiences.map((e, i) => (
           <li key={e.title}>
             <Link href={e.href} className="press flex h-full flex-col overflow-hidden rounded-[24px] bg-surface">
-              <Photo photo={photos[e.photo]} sizes="(max-width: 640px) 100vw, 380px" decorative className="aspect-[16/10]" />
+              <Photo photo={photos[e.photo]} sizes="(max-width: 640px) 100vw, 380px" decorative priority={i < 3} className="aspect-[16/10]" />
               <span className="flex flex-col gap-0.5 p-5">
                 <span className="t-web-h3">{e.title}</span>
                 <span className="t-body text-ink-2">{e.device}</span>
