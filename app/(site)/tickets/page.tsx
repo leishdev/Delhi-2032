@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { EventList } from "@/components/site/event-list";
+
+export const metadata: Metadata = { title: "Tickets", description: "Tickets for Delhi 2032 from ₹500, with free metro travel on the day." };
+
+export default function Tickets() {
+  return (
+    <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pt-10 pb-24 md:px-10 lg:px-20 lg:pt-12">
+      <header className="flex flex-col gap-2">
+        <p className="t-headline text-ink-2">Free metro travel on the day with every ticket</p>
+        <h1 className="t-web-display">Tickets</h1>
+      </header>
+      <Suspense>
+        <EventList mode="tickets" />
+      </Suspense>
+    </div>
+  );
+}

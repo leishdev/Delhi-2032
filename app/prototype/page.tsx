@@ -12,7 +12,7 @@ const experiences: Experience[] = [
   { href: "/watch", title: "Apple Watch", device: "6 screens", about: "Call room, bus, readiness, check-in, directions and live score.", ready: true },
   { href: "/prototype/components", title: "Components", device: "Shared UI", about: "Buttons, tiles, rows, toggles and tab bars from the Figma library.", ready: true },
   { href: "/coach", title: "Coach dashboard", device: "iPad · 2 screens + 3 extras", about: "Squad overview, athlete live view and debrief, schedule, entries and messages.", ready: true },
-  { href: "/", title: "Website", device: "Responsive", about: "Home, event page and ticket checkout.", ready: false },
+  { href: "/", title: "Website", device: "Responsive · 3 screens + 5 extras", about: "Home, event page and ticket checkout, plus schedule, tickets, Paralympics, accessibility and privacy.", ready: true },
 ];
 
 export default function PrototypeHub() {
