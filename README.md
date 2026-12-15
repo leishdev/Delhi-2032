@@ -39,7 +39,8 @@ Open http://localhost:3000. `npm run build` then `npm start` runs the production
 - Fonts: SF Pro on Apple devices, Inter everywhere else (SF Pro is not self-hosted).
 - Design system (`app/globals.css`, `components/ui.tsx`): solid colours only (grey canvas #F2F2F5, white cards, ink #1D1D1F, saffron #F9AF1C for the main action, red only for live, green only for success); one type family with Apple sizes and zero letter-spacing; big white cards with no borders or divider lines; 56px rounded-rectangle buttons; a docked tab bar. Sport colours appear only on pictogram tiles.
 - Deliberately avoided: tags and pills, italics, serif display type, negative tracking, borders and dividers, tints and opacity shades, eyebrows, numbered sections, breadcrumbs, all-caps labels, monospace, gradients and periods in titles.
-- Motion is opacity fades and press feedback only, 150 to 200 ms on one ease-out curve, and is turned off under `prefers-reduced-motion`. Screens are sized to fit without scrolling unless the content is genuinely long.
+- Navigation floats: the phone tab bars, the coach sidebar and the website header are solid cards with a highlight that slides to the current item.
+- Motion (`components/motion.tsx`, `app/globals.css`): React view transitions slide screens forward and back (clipped to the device screen), crossfade between tabs, and morph an event photo from a list into the event page. Inside screens: staggered entrances, count-up numbers, growing bars, self-drawing ticks, a pulsing live dot, and scroll-driven reveals and ticket scaling. Only transform and opacity animate, on one ease-out curve and one gentle spring, and everything switches off under `prefers-reduced-motion`. Screens are sized to fit without scrolling unless the content is genuinely long.
 
 | Folder | Holds |
 |---|---|
