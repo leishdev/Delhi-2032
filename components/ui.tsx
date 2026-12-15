@@ -1,7 +1,7 @@
 "use client";
 // Shared components built from Figma "02 — Components" (page 2:3).
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "./icons";
 import { Pictogram, type Sport } from "./pictograms";
 
@@ -268,4 +268,15 @@ export function Toast({ message }: { message: string | null }) {
       {message && <span className="t-subhead-strong rounded-full bg-inverse px-4 py-2.5 text-white shadow-[0_8px_24px_rgba(26,20,13,0.18)]">{message}</span>}
     </div>
   );
+}
+
+/** Show a short message in a Toast for 2 s. */
+export function useToast() {
+  const [toast, setToast] = useState<string | null>(null);
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(null), 2000);
+    return () => clearTimeout(id);
+  }, [toast]);
+  return [toast, setToast] as const;
 }

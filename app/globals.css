@@ -57,6 +57,7 @@
   .t-subhead { font-weight: 400; font-size: 15px; line-height: 20px; letter-spacing: -0.2px; }
   .t-subhead-strong { font-weight: 600; font-size: 15px; line-height: 20px; letter-spacing: -0.2px; }
   .t-footnote { font-weight: 400; font-size: 13px; line-height: 18px; letter-spacing: -0.1px; }
+  .t-footnote-strong { font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.1px; }
   .t-caption { font-weight: 500; font-size: 12px; line-height: 16px; }
   .t-num-m { font-weight: 600; font-size: 22px; line-height: 28px; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
   .t-num-xl { font-weight: 700; font-size: 48px; line-height: 52px; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
@@ -125,3 +126,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Watch: success check pops in once (skipped under reduced motion by the global rule). */
+@keyframes watch-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.watch-pop { animation: watch-pop 250ms ease-out both; transform-origin: center; }
