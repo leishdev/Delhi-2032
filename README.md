@@ -37,8 +37,9 @@ Open http://localhost:3000. `npm run build` then `npm start` runs the production
 - Mock data in `/data` (events, results, athlete, coach, website prices). No backend.
 - State is React plus localStorage (`lib/settings.ts`, `usePersisted`).
 - Fonts: SF Pro on Apple devices, Inter everywhere else (SF Pro is not self-hosted).
-- Design tokens in `app/globals.css`. Saffron #F9AF1C is the primary action, red #ED1C24 means live, green #009444 means success. Sport colours appear only on pictogram tiles.
-- Motion is 150–250 ms ease-out and is turned off under `prefers-reduced-motion`.
+- Design system (`app/globals.css`, `components/ui.tsx`): solid colours only (grey canvas #F2F2F5, white cards, ink #1D1D1F, saffron #F9AF1C for the main action, red only for live, green only for success); one type family with Apple sizes and zero letter-spacing; big white cards with no borders or divider lines; 56px rounded-rectangle buttons; a docked tab bar. Sport colours appear only on pictogram tiles.
+- Deliberately avoided: tags and pills, italics, serif display type, negative tracking, borders and dividers, tints and opacity shades, eyebrows, numbered sections, breadcrumbs, all-caps labels, monospace, gradients and periods in titles.
+- Motion is opacity fades and press feedback only, 150 to 200 ms on one ease-out curve, and is turned off under `prefers-reduced-motion`. Screens are sized to fit without scrolling unless the content is genuinely long.
 
 | Folder | Holds |
 |---|---|
@@ -52,7 +53,7 @@ Open http://localhost:3000. `npm run build` then `npm start` runs the production
 
 Aimed at WCAG 2.2 AA: 2px #1A1712 focus ring, 44px touch targets, a skip link, labelled controls, text contrast of at least 4.5:1, and a branded 404 page.
 
-Lighthouse (mobile, live site, December 2026) on 11 pages across all five products: Performance 95–100 (varies a few points run to run), Accessibility 100, Best Practices 100, SEO 100. Checkout is deliberately marked noindex, so its SEO score is lower.
+Lighthouse (mobile, live site, December 2026) on 11 pages across all five products: Performance 94–100 (varies a few points run to run), Accessibility 100, Best Practices 100, SEO 100. Checkout is deliberately marked noindex, so its SEO score is lower.
 
 ## Deploy
 
