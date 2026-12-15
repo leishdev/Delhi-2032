@@ -52,7 +52,7 @@ Open http://localhost:3000. `npm run build` then `npm start` runs the production
 
 Aimed at WCAG 2.2 AA: 2px #1A1712 focus ring, 44px touch targets, a skip link, labelled controls, text contrast of at least 4.5:1, and a branded 404 page.
 
-Lighthouse (mobile, live site, December 2026) on 11 pages across all five products: Performance 97–100, Accessibility 100, Best Practices 100, SEO 100. Checkout is deliberately marked noindex, so its SEO score is lower.
+Lighthouse (mobile, live site, December 2026) on 11 pages across all five products: Performance 95–100 (varies a few points run to run), Accessibility 100, Best Practices 100, SEO 100. Checkout is deliberately marked noindex, so its SEO score is lower.
 
 ## Deploy
 
