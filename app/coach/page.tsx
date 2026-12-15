@@ -13,17 +13,14 @@ const toneClass: Record<Tone, string> = { success: "text-success-ink", default: 
 export default function Squad() {
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="t-subhead text-ink-2">Friday, 30 July</p>
-          <h1 className="t-display-l">Squad</h1>
-        </div>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="t-display-l">Squad</h1>
         <ComposeButton to="the squad" label="Message squad" />
       </header>
 
       <ul className="flex gap-4 narrow:grid narrow:grid-cols-2 narrow:gap-3" aria-label="Today at a glance">
         {squadStats.map((s) => (
-          <li key={s.label} className="flex flex-1 flex-col gap-[2px] rounded-[20px] bg-surface px-5 py-4">
+          <li key={s.label} className="flex flex-1 flex-col gap-[2px] rounded-[24px] bg-surface px-5 py-4">
             <span className="t-display-m">{s.value}</span>
             <span className="t-footnote text-ink-2">{s.label}</span>
           </li>
@@ -31,7 +28,7 @@ export default function Squad() {
       </ul>
 
       <div className="flex items-start gap-4 narrow:flex-col narrow:items-stretch">
-        <section aria-labelledby="today-h" className="min-w-0 flex-1 overflow-x-auto rounded-[20px] bg-surface">
+        <section aria-labelledby="today-h" className="min-w-0 flex-1 overflow-x-auto rounded-[24px] bg-surface">
           <h2 id="today-h" className="sr-only">Today</h2>
           <table className="w-full min-w-[560px] border-collapse text-left">
             <thead>
@@ -43,10 +40,10 @@ export default function Squad() {
               </tr>
             </thead>
             <tbody>
-              {squad.map((a, i) => (
+              {squad.map((a) => (
                 <tr
                   key={a.id}
-                  className={`group relative transition-colors duration-150 ease-out hover:bg-canvas focus-within:bg-canvas ${i === 0 ? "bg-canvas" : ""} ${i < squad.length - 1 ? "border-b border-subtle" : ""}`}
+                  className={`group relative transition-colors duration-150 ease-[var(--ease)] hover:bg-canvas focus-within:bg-canvas`}
                 >
                   <th scope="row" className="px-5 py-3 font-normal">
                     <Link href={`/coach/athletes/${a.id}`} className="flex items-center gap-3 after:absolute after:inset-0 after:content-['']">
@@ -65,7 +62,7 @@ export default function Squad() {
           </table>
         </section>
 
-        <section aria-labelledby="next-h" className="flex w-[260px] shrink-0 flex-col gap-4 overflow-hidden rounded-[20px] bg-surface p-5 narrow:w-full">
+        <section aria-labelledby="next-h" className="flex w-[260px] shrink-0 flex-col gap-4 overflow-hidden rounded-[24px] bg-surface p-5 narrow:w-full">
           <Photo photo={photos.athleticsBlocks} sizes="(max-width: 899px) 100vw, 260px" priority className="-mx-5 -mt-5 h-[112px] narrow:h-[160px]" />
           <h2 id="next-h" className="t-title-2">Next race</h2>
           <div className="flex items-center gap-3">

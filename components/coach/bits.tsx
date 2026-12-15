@@ -14,7 +14,7 @@ export function DebriefNote({ athleteId, initial }: { athleteId: string; initial
   const [note, setNote] = usePersisted(`d2032.coach.note.${athleteId}`, initial);
   const [edited, setEdited] = useState(false);
   return (
-    <section className="flex flex-col gap-3 rounded-[20px] bg-surface p-5">
+    <section className="flex flex-col gap-3 rounded-[24px] bg-surface p-5">
       <div className="flex items-baseline justify-between">
         <h2 className="t-title-2">
           <label htmlFor={`note-${athleteId}`}>Debrief note</label>

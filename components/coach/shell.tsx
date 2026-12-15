@@ -29,7 +29,7 @@ export function CoachShell({ children }: { children: ReactNode }) {
           <Image src="/brand/emblem-olympic.svg" alt="" width={24} height={32} className="h-8 w-auto" />
           <span className="flex flex-col narrow:hidden">
             <span className="t-headline">Delhi 2032</span>
-            <span className="t-footnote text-ink-2">Team India · Athletics</span>
+            <span className="t-footnote text-ink-2">Team India, Athletics</span>
           </span>
         </Link>
         <ul className="flex flex-col gap-1 narrow:flex-row">
@@ -40,7 +40,7 @@ export function CoachShell({ children }: { children: ReactNode }) {
                 <Link
                   href={n.href}
                   aria-current={on ? "page" : undefined}
-                  className={`flex min-h-11 items-center gap-3 rounded-[12px] px-3 py-2.5 whitespace-nowrap narrow:gap-2 transition-colors duration-200 ease-out ${on ? "t-subhead-strong bg-sunken text-live-ink" : "t-subhead hover:bg-canvas"}`}
+                  className={`flex min-h-11 items-center gap-3 rounded-[12px] px-3 py-2.5 whitespace-nowrap narrow:gap-2 transition-colors duration-150 ease-[var(--ease)] ${on ? "t-subhead-strong bg-sunken text-ink" : "t-subhead text-ink-2 hover:bg-canvas"}`}
                 >
                   <Icon name={n.icon} size={20} />
                   {n.label}

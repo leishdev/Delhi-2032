@@ -6,11 +6,10 @@ export const metadata = { title: "Entries" };
 export default function Entries() {
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <p className="t-subhead text-ink-2">Team India · Athletics</p>
+      <header className="flex min-h-11 items-center">
         <h1 className="t-display-l">Entries</h1>
       </header>
-      <section aria-labelledby="ent-h" className="overflow-x-auto rounded-[20px] bg-surface">
+      <section aria-labelledby="ent-h" className="overflow-x-auto rounded-[24px] bg-surface">
         <h2 id="ent-h" className="sr-only">Confirmed entries</h2>
         <table className="w-full min-w-[520px] border-collapse text-left">
           <thead>
@@ -22,7 +21,7 @@ export default function Entries() {
           </thead>
           <tbody>
             {squad.map((a, i) => (
-              <tr key={a.id} className={i < squad.length - 1 ? "border-b border-subtle" : ""}>
+              <tr key={a.id} >
                 <th scope="row" className="t-subhead-strong px-5 py-3.5">{a.name}</th>
                 <td className="t-subhead py-3.5">{a.event}</td>
                 <td className="t-subhead-strong py-3.5 pr-5 text-right text-success-ink">Confirmed</td>

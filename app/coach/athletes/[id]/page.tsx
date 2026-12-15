@@ -38,7 +38,7 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
       </header>
 
       <div className="flex items-stretch gap-4 narrow:flex-col">
-        <section aria-labelledby="result-h" className="relative flex min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-[20px] bg-surface p-5">
+        <section aria-labelledby="result-h" className="relative flex min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-[24px] bg-surface p-5">
           <h2 id="result-h" className="t-title-2">{a.result ? "Result" : "Next start"}</h2>
           {a.result ? (
             <div className="flex items-center gap-4">
@@ -63,7 +63,7 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
           <Photo photo={photos[a.photo]} sizes="140px" decorative className="absolute top-5 right-5 size-[72px] rounded-[16px] narrow:hidden" />
         </section>
 
-        <section aria-labelledby="ready-h" className="flex w-[380px] shrink-0 flex-col gap-4 rounded-[20px] bg-surface p-5 narrow:w-full">
+        <section aria-labelledby="ready-h" className="flex w-[380px] shrink-0 flex-col gap-4 rounded-[24px] bg-surface p-5 narrow:w-full">
           <h2 id="ready-h" className="t-title-2">Readiness, last 7 days</h2>
           <ol className="flex h-[124px] items-end gap-3.5">
             {a.week.map((d, i) => (
@@ -83,12 +83,12 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
         </section>
       </div>
 
-      <section aria-labelledby="splits-h" className="rounded-[20px] bg-surface px-5 pt-5 pb-2">
+      <section aria-labelledby="splits-h" className="rounded-[24px] bg-surface px-5 pt-5 pb-2">
         <h2 id="splits-h" className="t-title-2 pb-3">Splits</h2>
         {a.splits ? (
           <table className="w-full border-collapse">
             <thead>
-              <tr className="t-footnote border-b border-subtle text-ink-2">
+              <tr className="t-footnote text-ink-2">
                 <th scope="col" className="w-[300px] py-2 text-left font-normal narrow:w-auto">Split</th>
                 <th scope="col" className="w-[150px] py-2 text-right font-normal narrow:w-auto">Time</th>
                 <th scope="col" className="w-[150px] py-2 text-right font-normal narrow:w-auto">{a.splits.best}</th>
@@ -97,7 +97,7 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
             </thead>
             <tbody>
               {a.splits.rows.map((s, i) => (
-                <tr key={s.label} className={`t-subhead ${i < a.splits!.rows.length - 1 ? "border-b border-subtle" : ""}`}>
+                <tr key={s.label} className={`t-subhead`}>
                   <th scope="row" className="t-subhead-strong py-3 text-left">{s.label}</th>
                   <td className="t-subhead-strong py-3 text-right tabular-nums">{s.time}</td>
                   <td className="py-3 text-right text-ink-2 tabular-nums">{s.best}</td>
