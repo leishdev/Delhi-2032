@@ -30,16 +30,16 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 py-3 md:px-10 lg:px-20 lg:py-5">
         <Link href="/" className="flex min-h-11 items-center gap-3 rounded-[12px]" aria-label="Delhi 2032 home">
           <Image src="/brand/emblem-olympic.svg" alt="" width={30} height={40} priority className="h-10 w-auto" />
-          <span className="t-title-2">Delhi 2032</span>
+          <span className="t-title-2 whitespace-nowrap">Delhi 2032</span>
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex gap-9">
+          <ul className="flex gap-6 xl:gap-9">
             {siteNav.map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
                   aria-current={path === n.href ? "page" : undefined}
-                  className="t-subhead-strong inline-flex min-h-11 items-center underline-offset-[6px] decoration-2 hover:underline aria-[current=page]:underline"
+                  className="t-subhead-strong inline-flex whitespace-nowrap min-h-11 items-center underline-offset-[6px] decoration-2 hover:underline aria-[current=page]:underline"
                 >
                   {n.label}
                 </Link>

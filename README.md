@@ -1,10 +1,26 @@
 # Delhi 2032
 
-Speculative Olympic and Paralympic product ecosystem: fan app, athlete app, Apple Watch, coach iPad and website. Design by Leishemba Kanglei.
+A speculative Olympic and Paralympic product ecosystem: fan app, athlete app, Apple Watch, coach iPad and website. Design by Leishemba Kanglei; built as a clickable prototype for a UX portfolio.
 
-**Speculative concept, not affiliated with the IOC.** No Olympic rings or Paralympic Agitos are used; athlete names are fictional.
+**Speculative concept, not affiliated with the IOC.** No Olympic rings or Paralympic Agitos are used, only the Delhi 2032 emblem. Athlete names are fictional; `delhi2032.example` is a placeholder domain.
 
-Live prototype: https://delhi-2032.vercel.app
+- **Live prototype:** https://delhi-2032.vercel.app
+- **All prototypes (hub):** https://delhi-2032.vercel.app/prototype
+- **Figma (source of truth):** https://www.figma.com/design/NMLq8TqJ4aQJpcBgJb7tqm
+
+## What is in it
+
+| Product | Start at | Screens |
+|---|---|---|
+| Website | `/` | Home, event and tickets (every event), checkout to confirmation; plus Schedule, Tickets, Paralympics, Accessibility, Privacy |
+| Fan app (iPhone) | `/app/welcome` | Welcome, Home, Schedule, Event, Live results, Tickets, Map, Me |
+| Athlete app (iPhone) | `/athlete` | Today, Competition, Travel, Village, Me |
+| Apple Watch | `/watch` | 6 screens side by side |
+| Coach (iPad) | `/coach` | Squad, athlete live view; plus Schedule, Entries, Messages |
+
+Phone and iPad screens sit in device frames on a desktop and go full-screen on a real phone. The site can be added to a home screen (PWA manifest and icons).
+
+Things that work: seat category and quantity with a live total; a checkout form with validation; an order saved and shown as a confirmation; ticket and schedule filters driven by the URL; saving events and settings; adding an event to a calendar (`.ics`); athlete check-in with undo; coach messages and debrief notes. Everything is saved in the browser (localStorage). **No payment is taken and no card details are collected.**
 
 ## Run locally
 
@@ -13,7 +29,38 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Next.js (App Router), React and Tailwind; mock data in `/data`, state in React and localStorage, no backend.
+Open http://localhost:3000. `npm run build` then `npm start` runs the production build.
+
+## How it is built
+
+- Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript, Tailwind CSS v4. No UI kit and no icon library: icons and sport pictograms are the Figma SVGs (`components/icons.tsx`, `components/pictograms.tsx`).
+- Mock data in `/data` (events, results, athlete, coach, website prices). No backend.
+- State is React plus localStorage (`lib/settings.ts`, `usePersisted`).
+- Fonts: SF Pro on Apple devices, Inter everywhere else (SF Pro is not self-hosted).
+- Design tokens in `app/globals.css`. Saffron #F9AF1C is the primary action, red #ED1C24 means live, green #009444 means success. Sport colours appear only on pictogram tiles.
+- Motion is 150–250 ms ease-out and is turned off under `prefers-reduced-motion`.
+
+| Folder | Holds |
+|---|---|
+| `app/(site)` | Website pages |
+| `app/app`, `app/athlete`, `app/watch`, `app/coach` | The four device prototypes |
+| `app/prototype` | Hub linking every screen, with photo credits |
+| `components` | Device frames, shared UI, per-product pieces (`fan`, `coach`, `site`) |
+| `data`, `lib` | Mock data and small helpers |
+
+## Quality
+
+Aimed at WCAG 2.2 AA: 2px #1A1712 focus ring, 44px touch targets, a skip link, labelled controls, text contrast of at least 4.5:1, and a branded 404 page.
+
+Lighthouse (mobile, live site, December 2026) on 11 pages across all five products: Performance 97–100, Accessibility 100, Best Practices 100, SEO 100. Checkout is deliberately marked noindex, so its SEO score is lower.
+
+## Deploy
+
+Hosted on Vercel at the default `*.vercel.app` domain:
+
+```
+vercel deploy --prod
+```
 
 ## Photos
 

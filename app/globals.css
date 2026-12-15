@@ -28,7 +28,7 @@
   --medal-silver: #c9c7c2;
   --medal-bronze: #c27a3a;
 
-  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Inter", sans-serif;
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter), "Inter", system-ui, sans-serif;
   --font-rounded: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
 }
 
