@@ -1,12 +1,12 @@
 "use client";
+import { useBack } from "@/lib/back";
 // 07 Live results (Figma 29:1076). Rows are revealed one by one over ~3 s to simulate a live feed.
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { IconButton, LivePill, Screen } from "@/components/ui";
 import { medalColor, mens100mFinal as r } from "@/data/results";
 
 export function LiveResults() {
-  const router = useRouter();
+  const back = useBack("/app");
   const [shown, setShown] = useState(0);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export function LiveResults() {
   return (
     <Screen gap={20}>
       <div className="flex justify-between">
-        <IconButton icon="back" label="Back" onClick={() => router.back()} />
+        <IconButton icon="back" label="Back" onClick={back} />
         <IconButton icon="share" label="Share results" onClick={() => navigator.share?.({ title: "Men's 100m Final", url: location.href }).catch(() => {})} />
       </div>
       <header className="flex flex-col items-start gap-1.5">

@@ -3,31 +3,44 @@ import Link from "next/link";
 
 export const metadata = { title: "Prototype hub" };
 
-const experiences = [
-  { href: "/app/welcome", title: "Fan app", sub: "iPhone · 8 screens" },
-  { href: "/athlete", title: "Athlete app", sub: "iPhone · 4 screens" },
-  { href: "/watch", title: "Apple Watch", sub: "6 screens" },
-  { href: "/coach", title: "Coach dashboard", sub: "iPad · 2 screens" },
-  { href: "/", title: "Website", sub: "Home, event and checkout" },
-  { href: "/prototype/components", title: "Components", sub: "Shared UI from Figma" },
+type Experience = { href: string; title: string; device: string; about: string; ready: boolean };
+
+const experiences: Experience[] = [
+  { href: "/app/welcome", title: "Fan app", device: "iPhone · 8 screens", about: "Today, schedule, event, ticket, wayfinding, live results and profile.", ready: true },
+  { href: "/athlete", title: "Athlete app", device: "iPhone · 5 screens", about: "My day, call-room countdown and checklist, travel and village.", ready: true },
+  { href: "/watch", title: "Apple Watch", device: "6 screens", about: "Call room, bus, readiness, check-in, directions and live score.", ready: true },
+  { href: "/prototype/components", title: "Components", device: "Shared UI", about: "Buttons, tiles, rows, toggles and tab bars from the Figma library.", ready: true },
+  { href: "/coach", title: "Coach dashboard", device: "iPad · 2 screens", about: "Squad overview and athlete debrief.", ready: false },
+  { href: "/", title: "Website", device: "Responsive", about: "Home, event page and ticket checkout.", ready: false },
 ];
 
 export default function PrototypeHub() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16 md:px-20">
+    <main className="mx-auto max-w-5xl px-6 py-14 md:px-20 md:py-20">
       <Image src="/brand/emblem-olympic.svg" alt="Delhi 2032 emblem" width={64} height={64} priority />
       <h1 className="t-web-display mt-8">Delhi 2032 prototype</h1>
-      <p className="t-web-body mt-4 text-ink-2">One product for fans, athletes and coaches.</p>
+      <p className="t-web-body mt-4 max-w-2xl text-ink-2">
+        One product for fans, athletes and coaches. Everything is clickable; settings you change are saved in this browser.
+      </p>
       <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {experiences.map((e) => (
-          <li key={e.href}>
-            <Link
-              href={e.href}
-              className="block min-h-11 rounded-3xl bg-surface p-6 transition-colors duration-200 hover:bg-sunken"
-            >
-              <span className="t-web-h3 block">{e.title}</span>
-              <span className="t-subhead block text-ink-2">{e.sub}</span>
-            </Link>
+          <li key={e.title}>
+            {e.ready ? (
+              <Link
+                href={e.href}
+                className="flex h-full min-h-11 flex-col gap-1 rounded-3xl bg-surface p-6 transition-[background-color,transform] duration-200 ease-out hover:bg-sunken active:scale-[0.99]"
+              >
+                <span className="t-web-h3">{e.title}</span>
+                <span className="t-subhead-strong text-ink-2">{e.device}</span>
+                <span className="t-subhead mt-2 text-ink-2">{e.about}</span>
+              </Link>
+            ) : (
+              <div className="flex h-full flex-col gap-1 rounded-3xl border border-dashed border-subtle p-6" aria-disabled="true">
+                <span className="t-web-h3 text-ink-2">{e.title}</span>
+                <span className="t-subhead-strong text-ink-3">{e.device} · coming next</span>
+                <span className="t-subhead mt-2 text-ink-3">{e.about}</span>
+              </div>
+            )}
           </li>
         ))}
       </ul>

@@ -1,6 +1,7 @@
 "use client";
+import Link from "next/link";
+import { useBack } from "@/lib/back";
 // 04 Event detail (Figma 29:1074)
-import { useRouter } from "next/navigation";
 import { Icon, type IconName } from "@/components/icons";
 import { Pictogram } from "@/components/pictograms";
 import { Button, ButtonLink, IconButton, sportColor } from "@/components/ui";
@@ -10,20 +11,20 @@ import { downloadIcs } from "@/lib/ics";
 function InfoRow({ icon, label, value, href }: { icon: IconName; label: string; value: string; href: string }) {
   return (
     <li className="list-none">
-      <a href={href} className="flex items-center gap-3.5 px-4 py-3.5">
+      <Link href={href} className="flex items-center gap-3.5 px-4 py-3.5">
         <Icon name={icon} size={22} />
         <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
           <span className="t-footnote text-ink-2">{label}</span>
           <span className="t-subhead-strong">{value}</span>
         </span>
         <Icon name="chevron" size={18} className="text-ink-3" />
-      </a>
+      </Link>
     </li>
   );
 }
 
 export function EventDetail({ event: e }: { event: GamesEvent }) {
-  const router = useRouter();
+  const back = useBack("/app/schedule");
   const t = e.ticket;
   const day = longDate(e.date).replace(",", "");
   return (
@@ -31,7 +32,7 @@ export function EventDetail({ event: e }: { event: GamesEvent }) {
       <div className="bleed-top relative h-[300px] shrink-0" style={{ background: sportColor[e.sport] }} data-hero-dark>
         <Pictogram sport={e.sport} className="absolute top-[72px] left-1/2 size-[200px] -translate-x-1/2 p-[12.5px] text-brand" />
         <div className="absolute inset-x-4 top-[calc(var(--status-h)+4px)] flex justify-between">
-          <IconButton icon="back" label="Back" onClick={() => router.back()} />
+          <IconButton icon="back" label="Back" onClick={back} />
           <IconButton
             icon="share"
             label="Share"

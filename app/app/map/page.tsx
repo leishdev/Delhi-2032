@@ -1,13 +1,13 @@
 "use client";
+import { useBack } from "@/lib/back";
 // 06 Wayfinding (Figma 29:1075). The step-free toggle is the same setting as Profile.
-import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { Button, IconButton, Toggle } from "@/components/ui";
 import { VenueMap } from "@/components/venue-map";
 import { useSettings } from "@/lib/settings";
 
 export default function Wayfinding() {
-  const router = useRouter();
+  const back = useBack("/app");
   const [{ stepFree }, set] = useSettings();
   const minutes = stepFree ? 6 : 5;
   const steps = ["Enter at Gate 4", stepFree ? "Take the lift beside Ramp B to Level 2" : "Take Stairs B to Level 2", "Sector 13, Row 8, Seat 3"];
@@ -25,7 +25,7 @@ export default function Wayfinding() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/fan/you.svg" alt="You are here" width={20} height={20} className="absolute top-[392px] left-[calc(50%-135px)]" />
         <div className="absolute top-[calc(var(--status-h)+4px)] left-4 flex items-center gap-2.5">
-          <IconButton icon="back" label="Back" size={44} onClick={() => router.back()} />
+          <IconButton icon="back" label="Back" size={44} onClick={back} />
           <label className="flex h-11 items-center gap-2.5 rounded-full bg-surface pr-2 pl-3.5">
             <Icon name="access" size={20} />
             <span className="t-subhead-strong">Step-free route</span>
