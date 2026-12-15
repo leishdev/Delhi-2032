@@ -1,6 +1,8 @@
 "use client";
 // 01 Welcome (Figma 29:1073)
 import Image from "next/image";
+import { Photo } from "@/components/photo";
+import { photos } from "@/data/photos";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -29,7 +31,8 @@ export default function Welcome() {
         Delhi 2032
       </h1>
       <p className="t-body mt-3 max-w-[350px] text-ink-2">Choose how you’re taking part. You can change this anytime in your profile.</p>
-      <div className="min-h-8 flex-1" />
+      <Photo photo={photos.indiaGate} sizes="(max-width: 500px) 100vw, 402px" priority className="mt-6 h-[188px] shrink-0 rounded-[24px]" />
+      <div className="min-h-6 flex-1" />
       <div role="radiogroup" aria-label="How you’re taking part" className="flex flex-col gap-2.5">
         {roles.map((r) => {
           const on = r.id === role;

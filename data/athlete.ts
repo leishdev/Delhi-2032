@@ -82,8 +82,8 @@ export const readinessToday = {
 };
 
 export const villageServices = [
-  { icon: "food", title: "Dining hall", sub: "Open until 23:00 · 5 min walk" },
-  { icon: "heart", title: "Physio and recovery", sub: "Next free slot 21:00" },
+  { icon: "food", title: "Dining hall", sub: "Open until 23:00 · 5 min walk", photo: "dining" },
+  { icon: "heart", title: "Physio and recovery", sub: "Next free slot 21:00", photo: "physio" },
   { icon: "person", title: "Team India office", sub: "Block C, ground floor" },
   { icon: "access", title: "Quiet room", sub: "Block A, level 2" },
 ] as const;

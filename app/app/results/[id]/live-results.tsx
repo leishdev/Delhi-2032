@@ -1,5 +1,7 @@
 "use client";
 import { useBack } from "@/lib/back";
+import { Photo } from "@/components/photo";
+import { photos } from "@/data/photos";
 // 07 Live results (Figma 29:1076). Rows are revealed one by one over ~3 s to simulate a live feed.
 import { useEffect, useState } from "react";
 import { IconButton, LivePill, Screen } from "@/components/ui";
@@ -29,6 +31,7 @@ export function LiveResults() {
         <h1 className="t-display-m">Men&apos;s 100m Final</h1>
         <p className="t-subhead text-ink-2">JLN Stadium · Wind {r.wind}</p>
       </header>
+      <Photo photo={photos.athleticsAerial} sizes="(max-width: 500px) 100vw, 370px" priority className="h-[132px] shrink-0 rounded-[20px]" />
       <div
         className={`flex items-center gap-3.5 rounded-[20px] bg-brand px-4 py-3.5 text-[var(--text-on-brand)] transition-opacity duration-300 ${shown >= 3 ? "opacity-100" : "opacity-0"}`}
         aria-hidden={shown < 3}

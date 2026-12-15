@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { ButtonLink, EventRow, GroupedList, Screen, Section, SportTile } from "@/components/ui";
 import { getEvent } from "@/data/events";
+import { Photo } from "@/components/photo";
+import { eventPhoto, photos } from "@/data/photos";
 
 export default function Today() {
   const next = getEvent("mens-100m-final")!;
@@ -18,7 +20,8 @@ export default function Today() {
       </header>
 
       <Section title="Next up">
-        <article className="flex flex-col gap-[18px] rounded-[24px] bg-surface p-4">
+        <article className="flex flex-col gap-[18px] overflow-hidden rounded-[24px] bg-surface p-4">
+          <Photo photo={photos.stadiumNight} sizes="(max-width: 500px) 100vw, 402px" priority className="-mx-4 -mt-4 h-[136px]" />
           <Link href={`/app/events/${next.id}`} className="flex items-center gap-3">
             <SportTile sport={next.sport} size={48} />
             <span className="flex flex-col gap-[2px]">
@@ -47,14 +50,14 @@ export default function Today() {
 
       <Section title="Live now" href="/app/schedule">
         <GroupedList>
-          <EventRow sport="hockey" title="India v Australia" subtitle="Men's pool A · 3rd quarter" trailing="2–1" href="/app/results/mens-100m-final" />
-          <EventRow sport="swimming" title="Women's 200m freestyle" subtitle="Semi-final 2 · Lane 4" trailing="1:56.20" href="/app/results/mens-100m-final" />
+          <EventRow photo={photos.hockey} sport="hockey" title="India v Australia" subtitle="Men's pool A · 3rd quarter" trailing="2–1" href="/app/results/mens-100m-final" />
+          <EventRow photo={photos.swimming} sport="swimming" title="Women's 200m freestyle" subtitle="Semi-final 2 · Lane 4" trailing="1:56.20" href="/app/results/mens-100m-final" />
         </GroupedList>
       </Section>
 
       <Section title="Later today">
         <GroupedList>
-          <EventRow sport="athletics" title="Women's 400m hurdles" subtitle="Semi-final 1 · JLN Stadium" trailing="20:10" href="/app/events/womens-400mh-semi" />
+          <EventRow photo={eventPhoto({ id: "womens-400mh-semi", sport: "athletics" })} sport="athletics" title="Women's 400m hurdles" subtitle="Semi-final 1 · JLN Stadium" trailing="20:10" href="/app/events/womens-400mh-semi" />
         </GroupedList>
       </Section>
     </Screen>

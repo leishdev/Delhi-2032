@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { Photo } from "@/components/photo";
+import { eventPhoto } from "@/data/photos";
 import { useBack } from "@/lib/back";
 // 04 Event detail (Figma 29:1074)
 import { Icon, type IconName } from "@/components/icons";
@@ -30,6 +32,7 @@ export function EventDetail({ event: e }: { event: GamesEvent }) {
   return (
     <div className="flex min-h-full flex-col">
       <div className="bleed-top relative h-[300px] shrink-0" style={{ background: sportColor[e.sport] }} data-hero-dark>
+        <Photo photo={eventPhoto(e)} sizes="(max-width: 500px) 100vw, 402px" priority tint={sportColor[e.sport]} tintOpacity={0.7} className="absolute inset-0" />
         <Pictogram sport={e.sport} className="absolute top-[72px] left-1/2 size-[200px] -translate-x-1/2 p-[12.5px] text-brand" />
         <div className="absolute inset-x-4 top-[calc(var(--status-h)+4px)] flex justify-between">
           <IconButton icon="back" label="Back" onClick={back} />

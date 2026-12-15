@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { ButtonLink, Screen, Section, SportTile } from "@/components/ui";
 import { ATHLETE, dayTimeline, daySchedule } from "@/data/athlete";
+import { Photo } from "@/components/photo";
+import { photos } from "@/data/photos";
 
 export const metadata = { title: "My day" };
 
@@ -20,7 +22,8 @@ export default function MyDay() {
         </Link>
       </header>
 
-      <article className="flex flex-col gap-4 rounded-[24px] bg-surface p-4" aria-labelledby="my-event">
+      <article className="flex flex-col gap-4 overflow-hidden rounded-[24px] bg-surface p-4" aria-labelledby="my-event">
+        <Photo photo={photos.athleticsBlocks} sizes="(max-width: 500px) 100vw, 402px" priority className="-mx-4 -mt-4 h-[140px]" />
         <div className="flex items-center gap-3">
           <SportTile sport="athletics" size={48} />
           <div className="flex flex-col gap-[2px]">

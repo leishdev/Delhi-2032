@@ -3,6 +3,8 @@
 import { Icon } from "@/components/icons";
 import { Button, Screen, Section, Toast, useToast } from "@/components/ui";
 import { bus, laterDepartures } from "@/data/athlete";
+import { Photo } from "@/components/photo";
+import { photos } from "@/data/photos";
 import { usePersisted } from "@/lib/settings";
 
 export function Travel() {
@@ -14,7 +16,8 @@ export function Travel() {
       <Screen>
         <h1 className="t-display-l">Travel</h1>
 
-        <article className="flex flex-col gap-4 rounded-[24px] bg-surface p-4" aria-labelledby="bus-name">
+        <article className="flex flex-col gap-4 overflow-hidden rounded-[24px] bg-surface p-4" aria-labelledby="bus-name">
+          <Photo photo={photos.bus} sizes="(max-width: 500px) 100vw, 402px" priority className="-mx-4 -mt-4 h-[128px]" />
           <div className="flex items-center gap-3">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-sunken">
               <Icon name="metro" size={26} />

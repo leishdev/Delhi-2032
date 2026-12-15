@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { photos } from "@/data/photos";
 
 export const metadata = { title: "Prototype hub" };
 
@@ -44,7 +45,18 @@ export default function PrototypeHub() {
           </li>
         ))}
       </ul>
-      <footer className="t-footnote mt-16 text-ink-2">
+      <details className="t-footnote mt-16 text-ink-2">
+        <summary className="t-subhead-strong min-h-11 cursor-pointer py-3 text-ink">Photo credits</summary>
+        <p className="mb-2">Photos from Unsplash, used under the <a className="underline" href="https://unsplash.com/license">Unsplash licence</a>.</p>
+        <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+          {Object.values(photos).map((p) => (
+            <li key={p.id}>
+              <a className="underline-offset-2 hover:underline" href={`https://unsplash.com/photos/${p.id}`}>{p.alt}</a> · {p.by}
+            </li>
+          ))}
+        </ul>
+      </details>
+      <footer className="t-footnote mt-8 text-ink-2">
         Speculative concept, not affiliated with the IOC. Design by Leishemba Kanglei.
       </footer>
     </main>

@@ -3,6 +3,8 @@
 import { Icon } from "@/components/icons";
 import { Screen, Section, Toast, useToast } from "@/components/ui";
 import { readinessToday as r, villageServices } from "@/data/athlete";
+import { Photo } from "@/components/photo";
+import { photos } from "@/data/photos";
 
 export function Village() {
   const [toast, setToast] = useToast();
@@ -10,6 +12,7 @@ export function Village() {
     <>
       <Screen>
         <h1 className="t-display-l">Village</h1>
+        <Photo photo={photos.village} sizes="(max-width: 500px) 100vw, 370px" priority className="-mt-2 h-[150px] shrink-0 rounded-[24px]" />
 
         <article className="flex flex-col gap-3.5 rounded-[24px] bg-surface p-4" aria-labelledby="readiness">
           <div className="flex items-center justify-between">
@@ -48,7 +51,13 @@ export function Village() {
             {villageServices.map((s) => (
               <li key={s.title}>
                 <button type="button" onClick={() => setToast("Demo only")} className="flex w-full items-center gap-3.5 px-4 py-[13px] text-left">
-                  <Icon name={s.icon} size={22} />
+                  {"photo" in s ? (
+                    <Photo photo={photos[s.photo]} sizes="40px" decorative className="size-10 shrink-0 rounded-[10px]" />
+                  ) : (
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-sunken">
+                      <Icon name={s.icon} size={22} />
+                    </span>
+                  )}
                   <span className="flex flex-1 flex-col gap-[2px]">
                     <span className="t-subhead-strong">{s.title}</span>
                     <span className="t-footnote text-ink-2">{s.sub}</span>

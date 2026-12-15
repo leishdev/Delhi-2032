@@ -4,6 +4,8 @@
 import { Button, IconButton, Screen, Section, Toast, useToast } from "@/components/ui";
 import { ATHLETE, callRoom, checklist, formatCountdown, MOCK_NOW } from "@/data/athlete";
 import { useMockClock } from "@/lib/clock";
+import { Photo } from "@/components/photo";
+import { photos } from "@/data/photos";
 import { usePersisted } from "@/lib/settings";
 
 function Tick({ size = 14 }: { size?: number }) {
@@ -46,12 +48,13 @@ export function Competition() {
             <p className="t-footnote text-ink-2">Stay in {callRoom.name} · {callRoom.window}</p>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-1 rounded-[24px] bg-surface p-4 text-center">
-            <p className="t-subhead text-ink-2" id="cr-label">Call room opens in</p>
-            <p className="t-num-xl" aria-live="polite" aria-atomic="true" aria-describedby="cr-label">
+          <div className="relative flex flex-col items-center gap-1 overflow-hidden rounded-[24px] bg-inverse p-4 text-center text-white">
+            <Photo photo={photos.athleticsTrack} sizes="(max-width: 500px) 100vw, 370px" decorative priority tint="#1A1712" tintOpacity={0.62} className="absolute inset-0" />
+            <p className="t-subhead relative text-white/80" id="cr-label">Call room opens in</p>
+            <p className="t-num-xl relative" aria-live="polite" aria-atomic="true" aria-describedby="cr-label">
               {formatCountdown(left)}
             </p>
-            <p className="t-footnote text-ink-2">{callRoom.name} · {callRoom.window}</p>
+            <p className="t-footnote relative text-white/80">{callRoom.name} · {callRoom.window}</p>
           </div>
         )}
 

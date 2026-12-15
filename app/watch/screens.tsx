@@ -5,6 +5,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { WatchFrame } from "@/components/device-frames";
 import { ATHLETE, callRoom, formatCountdown, istClock, readinessToday, WATCH_NOW } from "@/data/athlete";
 import { useMockClock } from "@/lib/clock";
+import { Photo } from "@/components/photo";
+import { photos } from "@/data/photos";
 
 const sf = "font-sans font-semibold leading-[1.1]";
 const grey = "font-sans text-[15px] leading-[1.1] text-[#9e9e9e]";
@@ -56,6 +58,7 @@ function CallRoom() {
   const [sent, setSent] = useState(false);
   return (
     <WatchFrame label="Call room countdown">
+      <Photo photo={photos.athleticsBlocks} sizes="208px" decorative tint="#000" tintOpacity={0.68} className="absolute inset-0" />
       <Top label="Call room" time={istClock(now)} />
       <div className="absolute top-[46px] left-4 flex flex-col leading-[1.1]">
         <p className="text-[44px] font-bold tabular-nums" aria-live="polite" aria-atomic="true">
@@ -81,6 +84,7 @@ function Bus() {
   }, [sent]);
   return (
     <WatchFrame label="Athlete bus">
+      <Photo photo={photos.bus} sizes="208px" decorative tint="#000" tintOpacity={0.68} className="absolute inset-0" />
       <Top label="Travel" time={istClock(now)} />
       <div className="absolute top-[46px] left-4 flex flex-col gap-[2px] leading-[1.1]">
         <p className={`text-[17px] ${sf}`}>Bus A12</p>
@@ -158,6 +162,7 @@ function ToYourSeat() {
   const metres = Math.max(10, 120 - walked);
   return (
     <WatchFrame label="Directions to your seat">
+      <Photo photo={photos.seats} sizes="208px" decorative tint="#000" tintOpacity={0.72} className="absolute inset-0" />
       <Top label="To your seat" time={istClock(now)} />
       <svg className="absolute top-12 left-4" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
         <circle cx="32" cy="32" r="32" fill="var(--accent-brand)" />
@@ -179,6 +184,7 @@ function LiveScore() {
   const clock = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   return (
     <WatchFrame label="Live hockey score">
+      <Photo photo={photos.hockey} sizes="208px" decorative tint="#000" tintOpacity={0.72} className="absolute inset-0" />
       <Top label="Hockey" time={istClock(now)} tone="live" />
       <dl className="absolute top-[50px] left-4 flex w-[176px] flex-col gap-2.5 leading-[1.1]">
         <div className="flex items-center justify-between text-white">

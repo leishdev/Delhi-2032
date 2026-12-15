@@ -1,6 +1,8 @@
 "use client";
 // 05 Ticket (Figma 27:707) — swipe between the fan's 3 tickets.
 import Image from "next/image";
+import { Photo } from "@/components/photo";
+import { eventPhoto } from "@/data/photos";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
@@ -53,9 +55,10 @@ export default function Tickets() {
             return (
               <section key={e.id} aria-label={`Ticket for ${e.title}`} className="w-full shrink-0 snap-center px-4 pb-6">
                 <article className="overflow-hidden rounded-[24px] bg-surface shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
-                  <div className="flex items-center gap-3.5 p-5 text-white" style={{ background: sportColor[e.sport] }}>
-                    <Image src="/brand/emblem-olympic.svg" alt="" width={32} height={44} />
-                    <div className="min-w-0">
+                  <div className="relative flex items-center gap-3.5 p-5 text-white" style={{ background: sportColor[e.sport] }}>
+                    <Photo photo={eventPhoto(e)} sizes="(max-width: 500px) 100vw, 402px" decorative tint={sportColor[e.sport]} tintOpacity={0.72} className="absolute inset-0" />
+                    <Image className="relative" src="/brand/emblem-olympic.svg" alt="" width={32} height={44} />
+                    <div className="relative min-w-0">
                       <h2 className="t-title-1 truncate">{e.title}</h2>
                       <p className="t-subhead">
                         {shortDate(e.date).replace(/ (\w+)$/, " $1")} · {e.start}

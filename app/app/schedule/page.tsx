@@ -2,6 +2,7 @@
 // 03 Schedule (Figma 27:705)
 import { useState } from "react";
 import { DateStrip, EventRow, GroupedList, IconButton, Screen, Section, SegmentedControl } from "@/components/ui";
+import { eventPhoto } from "@/data/photos";
 import { events, scheduleDays, TODAY, type GamesEvent } from "@/data/events";
 
 type Filter = "all" | "following" | "mine";
@@ -44,7 +45,7 @@ export default function Schedule() {
           <Section key={p.title} title={p.title}>
             <GroupedList>
               {rows.map((e) => (
-                <EventRow key={e.id} sport={e.sport} title={e.title} subtitle={subtitle(e)} trailing={e.start} href={`/app/events/${e.id}`} />
+                <EventRow key={e.id} photo={eventPhoto(e)} sport={e.sport} title={e.title} subtitle={subtitle(e)} trailing={e.start} href={`/app/events/${e.id}`} />
               ))}
             </GroupedList>
           </Section>

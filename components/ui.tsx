@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "./icons";
 import { Pictogram, type Sport } from "./pictograms";
+import { Photo } from "./photo";
+import type { PhotoDef } from "@/data/photos";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -54,11 +56,21 @@ export function GroupedList({ children, className, as: As = "ul" }: { children: 
 
 /* Event row (16:1186) — tile 40 (radius 10), title Subhead strong, one line footnote, trailing value. */
 export function EventRow({
-  sport, title, subtitle, trailing, href, dimmed, live,
-}: { sport: Sport; title: string; subtitle?: string; trailing?: ReactNode; href?: string; dimmed?: boolean; live?: boolean }) {
+  sport, title, subtitle, trailing, href, dimmed, live, photo,
+}: { sport: Sport; title: string; subtitle?: string; trailing?: ReactNode; href?: string; dimmed?: boolean; live?: boolean; photo?: PhotoDef }) {
   const inner = (
     <>
-      <SportTile sport={sport} size={40} />
+      {photo ? (
+        // Photo thumbnail; the sport tile rides on its corner so sport colour still only appears on the tile.
+        <span className="relative size-10 shrink-0">
+          <Photo photo={photo} sizes="40px" decorative className="size-10 rounded-[10px]" />
+          <span className="absolute -right-1 -bottom-1 flex rounded-[6px] ring-2 ring-white">
+            <SportTile sport={sport} size={20} />
+          </span>
+        </span>
+      ) : (
+        <SportTile sport={sport} size={40} />
+      )}
       <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
         <span className="t-subhead-strong truncate">{title}</span>
         {subtitle && <span className="t-footnote truncate text-ink-2">{subtitle}</span>}
