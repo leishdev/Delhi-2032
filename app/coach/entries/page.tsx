@@ -20,7 +20,7 @@ export default function Entries() {
             </tr>
           </thead>
           <tbody>
-            {squad.map((a, i) => (
+            {squad.map((a) => (
               <tr key={a.id} >
                 <th scope="row" className="t-subhead-strong px-5 py-3.5">{a.name}</th>
                 <td className="t-subhead py-3.5">{a.event}</td>

@@ -14,9 +14,9 @@ export const siteNav = [
 ];
 
 const brandBtn =
-  "t-headline inline-flex h-11 items-center justify-center rounded-full bg-brand px-6 text-[var(--text-on-brand)] whitespace-nowrap transition-transform duration-150 ease-out active:scale-[0.98]";
+  "press t-headline inline-flex h-11 items-center justify-center rounded-[12px] bg-brand px-5 text-[var(--text-on-brand)] whitespace-nowrap";
 
-/** Website header (Figma 25:7): emblem, five links, search and Buy tickets. Collapses to a menu below 1024px. */
+/** Website header: emblem, five links, search and Buy tickets. Collapses to a menu below 1024px. */
 export function SiteHeader() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -39,7 +39,7 @@ export function SiteHeader() {
                 <Link
                   href={n.href}
                   aria-current={path === n.href ? "page" : undefined}
-                  className="t-subhead-strong inline-flex whitespace-nowrap min-h-11 items-center underline-offset-[6px] decoration-2 hover:underline aria-[current=page]:underline"
+                  className="t-subhead-strong inline-flex min-h-11 items-center whitespace-nowrap text-ink-2 transition-colors duration-150 ease-[var(--ease)] hover:text-ink aria-[current=page]:text-ink"
                 >
                   {n.label}
                 </Link>
@@ -48,7 +48,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2 lg:gap-5">
-          <Link href="/schedule?search=1" aria-label="Search events" className="flex size-11 items-center justify-center rounded-full hover:bg-canvas">
+          <Link href="/schedule?search=1" aria-label="Search events" className="press flex size-11 items-center justify-center rounded-full hover:bg-canvas">
             <Icon name="search" size={22} />
           </Link>
           <Link href="/tickets" className={`${brandBtn} max-sm:hidden`}>Buy tickets</Link>
@@ -57,22 +57,22 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen((o) => !o)}
-            className="t-subhead-strong flex h-11 items-center rounded-full bg-sunken px-4 lg:hidden"
+            className="press t-subhead-strong flex h-11 items-center rounded-[12px] bg-sunken px-4 lg:hidden"
           >
             {open ? "Close" : "Menu"}
           </button>
         </div>
       </div>
       {open && (
-        <nav id="site-menu" aria-label="Main" className="border-t border-subtle bg-surface px-5 pb-5 md:px-10 lg:hidden">
+        <nav id="site-menu" aria-label="Main" className="fade-in bg-surface px-5 pb-5 md:px-10 lg:hidden">
           <ul className="flex flex-col">
             {siteNav.map((n) => (
-              <li key={n.href} className="border-b border-subtle">
+              <li key={n.href}>
                 <Link href={n.href} onClick={() => setOpen(false)} className="t-headline flex min-h-14 items-center">{n.label}</Link>
               </li>
             ))}
           </ul>
-          <Link href="/tickets" onClick={() => setOpen(false)} className={`${brandBtn} mt-4 h-[52px]! w-full sm:hidden`}>Buy tickets</Link>
+          <Link href="/tickets" onClick={() => setOpen(false)} className={`${brandBtn} mt-4 h-14! w-full sm:hidden`}>Buy tickets</Link>
         </nav>
       )}
     </header>

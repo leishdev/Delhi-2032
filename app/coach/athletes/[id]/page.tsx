@@ -96,7 +96,7 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
               </tr>
             </thead>
             <tbody>
-              {a.splits.rows.map((s, i) => (
+              {a.splits.rows.map((s) => (
                 <tr key={s.label} className={`t-subhead`}>
                   <th scope="row" className="t-subhead-strong py-3 text-left">{s.label}</th>
                   <td className="t-subhead-strong py-3 text-right tabular-nums">{s.time}</td>

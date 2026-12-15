@@ -1,10 +1,10 @@
 import type { CategoryId } from "@/data/web";
 
 const ON = "var(--accent-brand)";
-const OFF = "var(--border-subtle)";
+const OFF = "#d1d1d6";
 
 /**
- * Illustrative seating plan (Figma 27:79). Oval for track and road events, rectangle for pools, courts and halls.
+ * Illustrative seating plan. Oval for track and road events, rectangle for pools, courts and halls.
  * A = centre of the main stand, B = whole main stand, C = opposite (upper) stand, ACC = wheelchair bays at the main stand ends.
  */
 export function SeatingPlan({ selected, oval, field, label }: { selected: CategoryId; oval: boolean; field: string; label: string }) {
@@ -25,7 +25,6 @@ export function SeatingPlan({ selected, oval, field, label }: { selected: Catego
           <rect x="110" y="22" width="300" height="50" rx="8" fill={selected === "C" ? ON : OFF} />
           <rect x="110" y="219" width="300" height="50" rx="8" fill={main} />
           <rect x="70" y="84" width="380" height="123" rx="14" fill={field} />
-          <rect x="96" y="102" width="328" height="87" rx="6" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="3" />
         </>
       )}
       {selected === "A" && (oval ? <path d="M222 213.5 H298 L306 270.5 H214 Z" fill={ON} /> : <rect x="215" y="219" width="90" height="50" rx="8" fill={ON} />)}

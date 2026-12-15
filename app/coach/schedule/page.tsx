@@ -17,7 +17,7 @@ export default function CoachSchedule() {
         <h1 className="t-display-l">Schedule</h1>
       </header>
       <ol className="flex flex-col overflow-hidden rounded-[24px] bg-surface">
-        {rows.map((a, i) => (
+        {rows.map((a) => (
           <li key={a.id} >
             <Link href={`/coach/athletes/${a.id}`} className="flex min-h-[72px] items-center gap-4 px-5 py-3 transition-colors duration-150 ease-[var(--ease)] hover:bg-canvas">
               <span className="t-headline w-[88px] shrink-0 narrow:w-[52px] tabular-nums">{a.slot.split(", ").pop()}</span>

@@ -39,7 +39,7 @@ export function Messages() {
       <section aria-labelledby="in-h" className="flex flex-col gap-2.5">
         <h2 id="in-h" className="t-title-2">Received</h2>
         <ul className="flex flex-col overflow-hidden rounded-[24px] bg-surface">
-          {received.map((m, i) => (
+          {received.map((m) => (
             <li key={m.from} className={`flex gap-4 px-5 py-3.5`}>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="t-subhead-strong">{m.from}</span>

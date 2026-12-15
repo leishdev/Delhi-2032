@@ -1,5 +1,5 @@
 "use client";
-// 03 Checkout (Figma 29:1428). Steps: Seats (done on the event page) → Your details → Payment → confirmation.
+// Checkout: your details, then payment, then confirmation. Seats are chosen on the event page.
 // Payment is a prototype step: it asks only for a method and never collects card or bank details.
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
@@ -14,8 +14,8 @@ const NONE: Cart | null = null;
 const NO_ORDERS: Order[] = [];
 
 const pad = "mx-auto max-w-[1440px] px-5 md:px-10 lg:px-20";
-const brand = "t-headline inline-flex h-[52px] items-center justify-center rounded-full bg-brand px-6 text-[var(--text-on-brand)] whitespace-nowrap transition-transform duration-150 ease-out active:scale-[0.98]";
-const quiet = "t-headline inline-flex h-[52px] items-center justify-center rounded-full bg-sunken px-6 whitespace-nowrap transition-transform duration-150 ease-out active:scale-[0.98]";
+const brand = "press t-headline inline-flex h-14 items-center justify-center rounded-[16px] bg-brand px-7 text-[var(--text-on-brand)] whitespace-nowrap";
+const quiet = "press t-headline inline-flex h-14 items-center justify-center rounded-[16px] bg-sunken px-7 whitespace-nowrap";
 
 export function Checkout() {
   const [cart, setCart] = usePersisted<Cart | null>(CART_KEY, NONE);
@@ -62,35 +62,29 @@ export function Checkout() {
     <div className={`${pad} flex flex-col gap-8 pt-8 pb-24 lg:flex-row lg:items-start lg:gap-12 lg:pt-12`}>
       <div className="flex min-w-0 flex-1 flex-col items-start gap-7">
         {step === "done" && order ? (
-          <Confirmation order={order} eventTitle={e.title} when={`${short} · ${e.start}`} venue={e.venueShort ?? e.venue} gate={v.gate} headingRef={heading} />
+          <Confirmation order={order} eventTitle={e.title} when={`${short}, ${e.start}`} venue={e.venueShort ?? e.venue} gate={v.gate} headingRef={heading} />
         ) : (
           <>
-            <h1 className="t-web-h2" ref={step === "payment" ? undefined : heading} tabIndex={-1}>Checkout</h1>
-            <Steps step={step} eventId={e.id} />
+            <h1 className="t-web-h2 outline-none" ref={step === "payment" ? undefined : heading} tabIndex={-1}>{step === "details" ? "Your details" : "Payment"}</h1>
             {step === "details" ? (
               <DetailsForm value={details} onChange={setDetails} onNext={() => { setStep("payment"); window.scrollTo({ top: 0 }); }} />
             ) : (
               <section aria-labelledby="pay-h" className="flex w-full flex-col items-start gap-7">
                 <div className="flex w-full flex-col gap-5 rounded-[24px] bg-surface p-5 md:p-7">
-                  <h2 id="pay-h" ref={heading} tabIndex={-1} className="t-web-h3 outline-none">Payment</h2>
-                  <p className="t-subhead rounded-[16px] bg-canvas px-4 py-3.5 text-ink-2">
-                    This is a prototype. Choose a method to finish the demo. No payment is taken and no card or bank details are asked for.
-                  </p>
+                  <h2 id="pay-h" ref={heading} tabIndex={-1} className="sr-only">Payment method</h2>
+                  <p className="t-body text-ink-2">This is a prototype: choose a method to finish. No payment is taken.</p>
                   <fieldset className="flex flex-col gap-2.5">
-                    <legend className="t-subhead-strong mb-2">Pay with</legend>
+                    <legend className="sr-only">Pay with</legend>
                     {[
                       ["upi", "UPI", "Approve in your UPI app"],
                       ["card", "Debit or credit card", "Visa, Mastercard, RuPay"],
                       ["netbanking", "Net banking", "All major Indian banks"],
                     ].map(([id, name, sub]) => (
-                      <label key={id} className={`flex cursor-pointer items-center gap-3.5 rounded-[16px] bg-canvas px-4 py-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${method === id ? "shadow-[inset_0_0_0_2px_var(--text-primary)]" : ""}`}>
+                      <label key={id} className={`press flex min-h-[68px] cursor-pointer items-center gap-4 rounded-[16px] px-4 transition-colors duration-150 ease-[var(--ease)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${method === id ? "bg-inverse text-white" : "bg-canvas"}`}>
                         <input type="radio" name="method" value={id} checked={method === id} onChange={() => setMethod(id)} className="sr-only" />
-                        <span aria-hidden="true" className={`flex size-5 items-center justify-center rounded-full border-2 ${method === id ? "border-ink" : "border-ink-3"}`}>
-                          {method === id && <span className="size-2.5 rounded-full bg-ink" />}
-                        </span>
                         <span className="flex flex-col">
                           <span className="t-headline">{name}</span>
-                          <span className="t-footnote text-ink-2">{sub}</span>
+                          <span className={`t-subhead ${method === id ? "text-white" : "text-ink-2"}`}>{sub}</span>
                         </span>
                       </label>
                     ))}
@@ -98,7 +92,7 @@ export function Checkout() {
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <button type="button" onClick={pay} className={brand}>Pay {rupees(total)}</button>
-                  <button type="button" onClick={() => setStep("details")} className={quiet}>Back to your details</button>
+                  <button type="button" onClick={() => setStep("details")} className={quiet}>Back</button>
                 </div>
               </section>
             )}
@@ -107,20 +101,23 @@ export function Checkout() {
       </div>
 
       <aside aria-labelledby="order-h" className="flex w-full shrink-0 flex-col gap-5 rounded-[28px] bg-surface p-6 md:p-7 lg:sticky lg:top-28 lg:w-[440px]">
-        <h2 id="order-h" className="t-web-h3">Your order</h2>
+        <div className="flex items-center justify-between">
+          <h2 id="order-h" className="t-web-h3">Your order</h2>
+          {step !== "done" && <Link href={`/events/${e.id}`} className="t-subhead-strong inline-flex min-h-11 items-center text-ink-2 hover:text-ink">Change seats</Link>}
+        </div>
         <div className="flex items-center gap-3.5">
           <SportTile sport={e.sport} size={52} />
           <div className="flex min-w-0 flex-col gap-[2px]">
             <p className="t-headline">{e.title}</p>
-            <p className="t-subhead text-ink-2">{short} · {e.start} · {e.venueShort ?? e.venue}</p>
+            <p className="t-subhead text-ink-2">{short}, {e.start}, {e.venueShort ?? e.venue}</p>
           </div>
         </div>
-        <dl className="t-body flex flex-col gap-2.5 border-t border-subtle pt-4">
+        <dl className="t-body flex flex-col gap-2.5 rounded-[16px] bg-canvas p-4">
           <div className="flex justify-between"><dt>{cat.name} × {shown.qty}</dt><dd>{rupees(total)}</dd></div>
           <div className="flex justify-between"><dt>Booking fee</dt><dd>₹0</dd></div>
           <div className="flex justify-between"><dt>Metro travel</dt><dd>Included</dd></div>
         </dl>
-        <div className="flex items-center justify-between border-t border-subtle pt-4">
+        <div className="flex items-center justify-between">
           <span className="t-headline">Total</span>
           <span className="t-title-1">{rupees(total)}</span>
         </div>
@@ -129,37 +126,6 @@ export function Checkout() {
   );
 }
 
-function Steps({ step, eventId }: { step: Step; eventId: string }) {
-  const items = [
-    { id: "seats", label: "Seats" },
-    { id: "details", label: "Your details" },
-    { id: "payment", label: "Payment" },
-  ];
-  const at = step === "details" ? 1 : 2;
-  return (
-    <ol className="flex flex-wrap gap-3" aria-label="Checkout steps">
-      {items.map((s, i) => {
-        const done = i < at;
-        const current = i === at;
-        const pill = `flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 ${current ? "bg-surface" : "bg-canvas"}`;
-        const dot = `t-footnote-strong flex size-7 items-center justify-center rounded-full ${done ? "bg-success text-white" : current ? "bg-inverse text-white" : "bg-sunken"}`;
-        const inner = (
-          <>
-            <span className={dot} aria-hidden="true">{done ? "✓" : i + 1}</span>
-            <span className={`t-subhead-strong ${!done && !current ? "text-ink-2" : ""}`}>
-              {s.label}<span className="sr-only">{done ? ", done" : current ? ", current step" : ""}</span>
-            </span>
-          </>
-        );
-        return (
-          <li key={s.id} aria-current={current ? "step" : undefined}>
-            {s.id === "seats" ? <Link href={`/events/${eventId}`} className={`${pill} min-h-11 hover:bg-surface`}>{inner}</Link> : <span className={pill}>{inner}</span>}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
 
 function Field({ label, error, ...rest }: { label: string; error?: string } & ComponentProps<"input">) {
   const id = useId();
@@ -170,7 +136,7 @@ function Field({ label, error, ...rest }: { label: string; error?: string } & Co
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-e` : undefined}
-        className={`t-body w-full rounded-[12px] border bg-canvas px-4 py-3.5 ${error ? "border-live" : "border-subtle"}`}
+        className={`t-body h-14 w-full rounded-[14px] bg-canvas px-4 ${error ? "shadow-[inset_0_0_0_2px_#c8161d]" : ""}`}
         {...rest}
       />
       {error && <p id={`${id}-e`} className="t-footnote text-live-ink">{error}</p>}
@@ -210,14 +176,14 @@ function DetailsForm({ value, onChange, onNext }: { value: Details; onChange: (d
         </div>
         <Field label="Email" type="email" autoComplete="email" inputMode="email" value={value.email} onChange={set("email")} error={errors.email} />
         <Field label="Mobile number" type="tel" autoComplete="tel" inputMode="tel" value={value.mobile} onChange={set("mobile")} error={errors.mobile} />
-        <label className="flex cursor-pointer items-center gap-3.5 rounded-[16px] bg-canvas px-4 py-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+        <label className="flex cursor-pointer items-center gap-4 rounded-[16px] bg-canvas px-4 py-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
           <input type="checkbox" checked={value.stepFree} onChange={set("stepFree")} className="peer sr-only" />
-          <span aria-hidden="true" className={`t-footnote-strong flex size-6 shrink-0 items-center justify-center rounded-[6px] ${value.stepFree ? "bg-inverse text-white" : "border-2 border-ink-3 bg-surface"}`}>
+          <span aria-hidden="true" className={`t-footnote-strong flex size-6 shrink-0 items-center justify-center rounded-[6px] ${value.stepFree ? "bg-inverse text-white" : "bg-[#d1d1d6]"}`}>
             {value.stepFree ? "✓" : ""}
           </span>
           <span className="flex flex-col gap-[2px]">
             <span className="t-headline">I need step-free access</span>
-            <span className="t-subhead text-ink-2">We’ll route you via Gate 4 and seat you near a lift.</span>
+            <span className="t-subhead text-ink-2">We route you through a step-free gate and seat you near a lift</span>
           </span>
         </label>
       </div>
@@ -231,22 +197,22 @@ function Confirmation({ order, eventTitle, when, venue, gate, headingRef }: {
 }) {
   return (
     <section aria-labelledby="done-h" className="flex w-full flex-col items-start gap-6">
-      <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-success text-[26px] text-white">✓</span>
+      <span aria-hidden="true" className="fade-in flex size-14 items-center justify-center rounded-full bg-success text-[26px] text-white">✓</span>
       <div className="flex flex-col gap-2">
         <h1 id="done-h" ref={headingRef} tabIndex={-1} className="t-web-h2 outline-none">You’re going to the {eventTitle}</h1>
-        <p className="t-web-body text-ink-2">{when} · {venue}</p>
+        <p className="t-web-body text-ink-2">{when}, {venue}</p>
       </div>
-      <dl className="flex w-full flex-col overflow-hidden rounded-[24px] bg-surface">
+      <dl className="flex w-full flex-col rounded-[24px] bg-surface py-3">
         {[
           ["Booking reference", order.ref],
           ["Name on tickets", order.name],
-          ["Tickets", `${order.qty} · in the Delhi 2032 app and sent to ${order.email} (demo: nothing is sent)`],
-          ["Entry", order.stepFree ? `Step-free via ${gate}; your seats are near a lift` : `Any gate; ${gate} is step-free`],
-          ["Paid", `${rupees(order.total)} (demo: no payment was taken)`],
-        ].map(([k, v], i, a) => (
-          <div key={k} className={`flex flex-col gap-[2px] px-5 py-4 md:px-7 ${i < a.length - 1 ? "border-b border-subtle" : ""}`}>
-            <dt className="t-subhead text-ink-2">{k}</dt>
-            <dd className="t-headline">{v}</dd>
+          ["Tickets", `${order.qty}, in the Delhi 2032 app`],
+          ["Entry", order.stepFree ? `Step-free via ${gate}` : "Any gate"],
+          ["Total", `${rupees(order.total)}, demo only`],
+        ].map(([k, v]) => (
+          <div key={k} className="flex items-center justify-between gap-4 px-5 py-3 md:px-7">
+            <dt className="t-body text-ink-2">{k}</dt>
+            <dd className="t-headline text-right">{v}</dd>
           </div>
         ))}
       </dl>

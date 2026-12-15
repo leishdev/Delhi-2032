@@ -29,9 +29,9 @@ export default function ComponentsPage() {
   const [on, setOn] = useState(true);
   const [chip, setChip] = useState("Athletics");
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
+    <main className="fade-in mx-auto max-w-4xl px-6 py-12">
       <h1 className="t-display-l">Shared components</h1>
-      <p className="t-subhead mt-1 text-ink-2">Built from Figma page “02 — Components”.</p>
+      <p className="t-body mt-1 text-ink-2">Solid colours, one type family, no borders</p>
 
       <Block title="Buttons">
         <div className="flex flex-wrap gap-3">
@@ -70,7 +70,7 @@ export default function ComponentsPage() {
         </div>
       </Block>
 
-      <Block title="Chips, live pill">
+      <Block title="Filters and live status">
         <div className="flex flex-wrap items-center gap-2">
           {["Athletics", "Hockey", "Swimming"].map((c) => (
             <Chip key={c} selected={chip === c} onClick={() => setChip(c)}>{c}</Chip>
@@ -87,7 +87,7 @@ export default function ComponentsPage() {
             onChange={setSeg}
             options={[{ value: "all", label: "All events" }, { value: "following", label: "Following" }, { value: "mine", label: "My tickets" }]}
           />
-          <div className="flex items-center justify-between rounded-[20px] bg-surface px-4 py-3">
+          <div className="flex items-center justify-between rounded-[24px] bg-surface px-4 py-3">
             <span className="t-body">Step-free routes</span>
             <Toggle label="Step-free routes" checked={on} onChange={setOn} />
           </div>
@@ -96,10 +96,10 @@ export default function ComponentsPage() {
       </Block>
 
       <Block title="Section header and sheet">
-        <div className="max-w-[402px] overflow-hidden rounded-[24px] bg-canvas outline outline-subtle">
-          <SectionHeader title="Happening now" href="#" />
+        <div className="flex max-w-[402px] flex-col gap-3 overflow-hidden rounded-[24px] bg-sunken pt-4">
+          <div className="px-4"><SectionHeader title="Happening now" href="#" /></div>
           <Sheet>
-            <p className="t-title-1">6 min · 450 m</p>
+            <p className="t-title-1">6 min to your seat</p>
             <p className="t-subhead text-ink-2">Step-free route to Sector 13</p>
           </Sheet>
         </div>
@@ -107,8 +107,8 @@ export default function ComponentsPage() {
 
       <Block title="Tab bars">
         <div className="space-y-4">
-          <div className="relative h-20 max-w-[402px]"><TabBar tabs={fanTabs} label="Fan app" /></div>
-          <div className="relative h-20 max-w-[402px]"><TabBar tabs={athleteTabs} label="Athlete app" /></div>
+          <div className="relative h-[72px] max-w-[402px] overflow-hidden rounded-[24px]"><TabBar tabs={fanTabs} label="Fan app" /></div>
+          <div className="relative h-[72px] max-w-[402px] overflow-hidden rounded-[24px]"><TabBar tabs={athleteTabs} label="Athlete app" /></div>
         </div>
       </Block>
     </main>

@@ -1,5 +1,5 @@
 "use client";
-// Website schedule and tickets list (not in Figma): filters by sport, day and search, links to each event page.
+// Website schedule and tickets list: filter by sport, day and search; each row opens the event page.
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef } from "react";
@@ -11,7 +11,7 @@ import { scheduleDays } from "@/data/events";
 import { eventPhoto } from "@/data/photos";
 import { fromPrice, rupees, sportNames, webEvents } from "@/data/web";
 
-const chip = "t-subhead-strong inline-flex min-h-11 items-center rounded-full px-4 transition-colors duration-150 ease-out";
+const chip = "press t-subhead-strong inline-flex min-h-11 items-center rounded-[12px] px-4 transition-colors duration-150 ease-[var(--ease)]";
 
 type Mode = "schedule" | "tickets";
 
@@ -62,7 +62,7 @@ function EventListView({ mode, sport, day, q, setParam = () => {}, searchRef, on
 
   return (
     <div className="flex flex-col gap-6">
-      <label className="flex h-[52px] max-w-[560px] items-center gap-3 rounded-full bg-surface px-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ink">
+      <label className="flex h-14 max-w-[560px] items-center gap-3 rounded-[16px] bg-surface px-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ink">
         <Icon name="search" size={20} className="text-ink-2" />
         <span className="sr-only">Search events</span>
         <input
@@ -98,24 +98,20 @@ function EventListView({ mode, sport, day, q, setParam = () => {}, searchRef, on
           <h2 id={`d-${d.id}`} className="t-web-h3">
             {new Date(d.id + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
           </h2>
-          <ul className="flex flex-col overflow-hidden rounded-[24px] bg-surface">
-            {list.filter((e) => e.date === d.id).map((e, i, a) => (
-              <li key={e.id} className={i < a.length - 1 ? "border-b border-subtle" : ""}>
-                <Link href={`/events/${e.id}`} className="flex min-h-[84px] items-center gap-4 px-4 py-3 transition-colors duration-150 ease-out hover:bg-canvas md:px-6">
+          <ul className="flex flex-col overflow-hidden rounded-[24px] bg-surface py-2">
+            {list.filter((e) => e.date === d.id).map((e) => (
+              <li key={e.id}>
+                <Link href={`/events/${e.id}`} className="press flex min-h-[80px] items-center gap-4 px-4 py-2 transition-colors duration-150 ease-[var(--ease)] hover:bg-canvas md:px-6">
                   <span className="t-headline w-12 shrink-0 tabular-nums">{e.start}</span>
-                  <span className="relative shrink-0 max-sm:hidden">
-                    <Photo photo={eventPhoto(e)} sizes="64px" decorative className="size-14 rounded-[14px]" />
-                    <span className="absolute -right-1.5 -bottom-1.5 flex rounded-[6px] ring-2 ring-white"><SportTile sport={e.sport} size={24} /></span>
-                  </span>
-                  <SportTile sport={e.sport} size={44} className="sm:hidden" />
+                  <Photo photo={eventPhoto(e)} sizes="64px" decorative className="size-16 shrink-0 rounded-[16px] max-sm:hidden" />
+                  <SportTile sport={e.sport} size={48} className="sm:hidden" />
                   <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
                     <span className="t-headline">{e.title}</span>
-                    <span className="t-subhead text-ink-2">{[e.note, e.venue].filter(Boolean).join(" · ")}</span>
+                    <span className="t-subhead text-ink-2">{[e.note, e.venue].filter(Boolean).join(", ")}</span>
                   </span>
                   {mode === "tickets" ? (
-                    <span className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="t-footnote text-ink-2">From</span>
-                      <span className="t-headline">{rupees(fromPrice(e))}</span>
+                    <span className="flex shrink-0">
+                      <span className="t-headline">From {rupees(fromPrice(e))}</span>
                     </span>
                   ) : (
                     <Icon name="chevron" size={20} className="shrink-0 text-ink-2" />
@@ -128,7 +124,7 @@ function EventListView({ mode, sport, day, q, setParam = () => {}, searchRef, on
       ))}
       {list.length === 0 && (
         <div className="flex flex-col items-start gap-3 rounded-[24px] bg-surface p-6">
-          <p className="t-headline">No events match.</p>
+          <p className="t-headline">No events match these filters</p>
           <button type="button" onClick={onClear} className={`${chip} bg-sunken`}>Clear filters</button>
         </div>
       )}

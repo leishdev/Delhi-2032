@@ -18,22 +18,22 @@ export default function Accessibility() {
         <h1 className="t-web-display">Accessible Games</h1>
         <p className="t-web-body text-ink-2">Delhi 2032 is designed so everyone can get to their seat, follow the action and get home.</p>
       </header>
-      <ul className="flex flex-col overflow-hidden rounded-[24px] bg-surface">
-        {items.map(([t, b], i) => (
-          <li key={t} className={`flex flex-col gap-1 px-6 py-5 md:px-7 ${i < items.length - 1 ? "border-b border-subtle" : ""}`}>
+      <ul className="grid gap-4 md:grid-cols-2">
+        {items.map(([t, b]) => (
+          <li key={t} className="flex flex-col gap-1 rounded-[24px] bg-surface p-6">
             <h2 className="t-web-h3">{t}</h2>
             <p className="t-body text-ink-2">{b}</p>
           </li>
         ))}
       </ul>
-      <section className="flex flex-col gap-2 rounded-[24px] bg-surface px-6 py-5 md:px-7">
+      <section className="flex flex-col gap-2 rounded-[24px] bg-surface p-6">
         <h2 className="t-web-h3">This prototype</h2>
         <p className="t-body text-ink-2">
           Built to WCAG 2.2 AA: keyboard access with a visible focus ring, 44&nbsp;px touch targets, text contrast of at least 4.5:1, and reduced motion when your device asks for it.
           Something not working? <a className="underline" href="mailto:hello@delhi2032.example">Tell us</a>.
         </p>
       </section>
-      <Link href="/tickets" className="t-headline inline-flex h-[52px] items-center self-start rounded-full bg-brand px-6 text-[var(--text-on-brand)]">Find accessible seats</Link>
+      <Link href="/tickets" className="press t-headline inline-flex h-14 items-center self-start rounded-[16px] bg-brand px-7 text-[var(--text-on-brand)]">Find accessible seats</Link>
     </div>
   );
 }

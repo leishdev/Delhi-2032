@@ -1,47 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import { photos } from "@/data/photos";
+import { Photo } from "@/components/photo";
+import { photos, type PhotoKey } from "@/data/photos";
 
 export const metadata = { title: "Prototype hub" };
 
-type Experience = { href: string; title: string; device: string; about: string; ready: boolean };
-
-const experiences: Experience[] = [
-  { href: "/app/welcome", title: "Fan app", device: "iPhone · 8 screens", about: "Today, schedule, event, ticket, wayfinding, live results and profile.", ready: true },
-  { href: "/athlete", title: "Athlete app", device: "iPhone · 5 screens", about: "My day, call-room countdown and checklist, travel and village.", ready: true },
-  { href: "/watch", title: "Apple Watch", device: "6 screens", about: "Call room, bus, readiness, check-in, directions and live score.", ready: true },
-  { href: "/prototype/components", title: "Components", device: "Shared UI", about: "Buttons, tiles, rows, toggles and tab bars from the Figma library.", ready: true },
-  { href: "/coach", title: "Coach dashboard", device: "iPad · 2 screens + 3 extras", about: "Squad overview, athlete live view and debrief, schedule, entries and messages.", ready: true },
-  { href: "/", title: "Website", device: "Responsive · 3 screens + 5 extras", about: "Home, event page and ticket checkout, plus schedule, tickets, Paralympics, accessibility and privacy.", ready: true },
+const experiences: { href: string; title: string; device: string; photo: PhotoKey }[] = [
+  { href: "/app/welcome", title: "Fan app", device: "iPhone", photo: "indiaGate" },
+  { href: "/athlete", title: "Athlete app", device: "iPhone", photo: "athleticsBlocks" },
+  { href: "/watch", title: "Apple Watch", device: "Watch", photo: "athleticsRunner" },
+  { href: "/coach", title: "Coach dashboard", device: "iPad", photo: "athleticsAerial" },
+  { href: "/", title: "Website", device: "Desktop and mobile", photo: "seats" },
+  { href: "/prototype/components", title: "Components", device: "Design system", photo: "athleticsTrack" },
 ];
 
 export default function PrototypeHub() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-14 md:px-20 md:py-20">
-      <Image src="/brand/emblem-olympic.svg" alt="Delhi 2032 emblem" width={64} height={64} priority />
-      <h1 className="t-web-display mt-8">Delhi 2032 prototype</h1>
-      <p className="t-web-body mt-4 max-w-2xl text-ink-2">
-        One product for fans, athletes and coaches. Everything is clickable; settings you change are saved in this browser.
-      </p>
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <main className="fade-in mx-auto max-w-6xl px-6 py-14 md:px-12 md:py-20">
+      <Image src="/brand/emblem-olympic.svg" alt="Delhi 2032 emblem" width={44} height={60} priority className="h-[60px] w-auto" />
+      <h1 className="t-web-display mt-8">Delhi 2032</h1>
+      <p className="t-web-body mt-3 max-w-2xl text-ink-2">One Games for fans, athletes and coaches. Everything is clickable, and your choices are saved in this browser.</p>
+      <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {experiences.map((e) => (
           <li key={e.title}>
-            {e.ready ? (
-              <Link
-                href={e.href}
-                className="flex h-full min-h-11 flex-col gap-1 rounded-3xl bg-surface p-6 transition-[background-color,transform] duration-200 ease-out hover:bg-sunken active:scale-[0.99]"
-              >
+            <Link href={e.href} className="press flex h-full flex-col overflow-hidden rounded-[24px] bg-surface">
+              <Photo photo={photos[e.photo]} sizes="(max-width: 640px) 100vw, 380px" decorative className="aspect-[16/10]" />
+              <span className="flex flex-col gap-0.5 p-5">
                 <span className="t-web-h3">{e.title}</span>
-                <span className="t-subhead-strong text-ink-2">{e.device}</span>
-                <span className="t-subhead mt-2 text-ink-2">{e.about}</span>
-              </Link>
-            ) : (
-              <div className="flex h-full flex-col gap-1 rounded-3xl border border-dashed border-subtle p-6" aria-disabled="true">
-                <span className="t-web-h3 text-ink-2">{e.title}</span>
-                <span className="t-subhead-strong text-ink-3">{e.device} · coming next</span>
-                <span className="t-subhead mt-2 text-ink-3">{e.about}</span>
-              </div>
-            )}
+                <span className="t-body text-ink-2">{e.device}</span>
+              </span>
+            </Link>
           </li>
         ))}
       </ul>
@@ -51,14 +39,12 @@ export default function PrototypeHub() {
         <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
           {Object.values(photos).map((p) => (
             <li key={p.id}>
-              <a className="underline-offset-2 hover:underline" href={`https://unsplash.com/photos/${p.id}`}>{p.alt}</a> · {p.by}
+              <a className="underline-offset-2 hover:underline" href={`https://unsplash.com/photos/${p.id}`}>{p.alt}</a>, {p.by}
             </li>
           ))}
         </ul>
       </details>
-      <footer className="t-footnote mt-8 text-ink-2">
-        Speculative concept, not affiliated with the IOC. Design by Leishemba Kanglei.
-      </footer>
+      <footer className="t-footnote mt-8 text-ink-2">Speculative concept, not affiliated with the IOC. Design by Leishemba Kanglei.</footer>
     </main>
   );
 }
