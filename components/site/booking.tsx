@@ -27,7 +27,7 @@ export function Booking({
 
   return (
     <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
-      <div className="flex min-w-0 flex-1 flex-col gap-8">
+      <div className="stagger flex min-w-0 flex-1 flex-col gap-8">
         {details}
         <section aria-labelledby="plan-h" className="flex flex-col gap-4 rounded-[24px] bg-surface px-5 py-6 md:px-7">
           <h2 id="plan-h" className="t-web-h3">Seating plan</h2>
@@ -36,7 +36,7 @@ export function Booking({
         </section>
       </div>
 
-      <section aria-labelledby="seats-h" className="flex w-full shrink-0 flex-col gap-5 rounded-[28px] bg-surface p-6 md:p-7 lg:sticky lg:top-28 lg:w-[420px]">
+      <section aria-labelledby="seats-h" className="rise flex w-full shrink-0 flex-col gap-5 rounded-[28px] bg-surface p-6 md:p-7 lg:sticky lg:top-28 lg:w-[420px]">
         <h2 id="seats-h" className="t-web-h3">Choose seats</h2>
         <fieldset className="flex flex-col gap-2.5">
           <legend className="sr-only">Seat category</legend>

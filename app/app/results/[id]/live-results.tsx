@@ -58,7 +58,7 @@ export function LiveResults() {
             {r.rows.map((row, i) => {
               const ind = row.noc === "IND";
               return (
-                <tr key={row.pos} className={cx("h-11 transition-opacity duration-200 ease-[var(--ease)]", i < shown ? "opacity-100" : "opacity-0")}>
+                <tr key={row.pos} className={cx("h-11 transition-[opacity,translate] duration-500 ease-[var(--ease-out-expo)]", i < shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0")}>
                   <td className="t-headline w-12 pl-5 tabular-nums text-ink-2">{row.pos}</td>
                   <th scope="row" className={cx("text-left", ind ? "t-headline" : "t-body font-normal")}>{row.name}</th>
                   <td className="t-subhead w-12 text-right text-ink-2">{row.noc}</td>

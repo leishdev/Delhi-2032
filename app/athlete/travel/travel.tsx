@@ -13,13 +13,13 @@ export function Travel() {
 
   return (
     <>
-      <Screen>
+      <Screen gap={20}>
         <header className="flex min-h-11 items-center">
           <h1 className="t-display-l">Travel</h1>
         </header>
 
         <Card as="article">
-          <Photo photo={photos.bus} sizes="(max-width: 500px) 100vw, 370px" priority className="h-[150px]" />
+          <Photo photo={photos.bus} sizes="(max-width: 500px) 100vw, 370px" priority className="h-[110px]" />
           <div className="flex flex-col gap-5 p-5">
             <div className="flex flex-col gap-1">
               <h2 className="t-title-1">{bus.name}</h2>

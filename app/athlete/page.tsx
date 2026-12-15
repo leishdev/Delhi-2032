@@ -9,7 +9,7 @@ export const metadata = { title: "My day" };
 
 export default function MyDay() {
   return (
-    <Screen>
+    <Screen gap={20}>
       <header className="flex items-center justify-between">
         <h1 className="t-display-l">My day</h1>
         <Link href="/athlete/me" aria-label={`Profile, ${ATHLETE.name}`} className="press flex size-11 items-center justify-center">
@@ -18,8 +18,8 @@ export default function MyDay() {
       </header>
 
       <Card as="article">
-        <Photo photo={photos.athleticsBlocks} sizes="(max-width: 500px) 100vw, 370px" priority className="h-[180px]" />
-        <div className="flex flex-col gap-5 p-5">
+        <Photo photo={photos.athleticsBlocks} sizes="(max-width: 500px) 100vw, 370px" priority className="h-[112px]" />
+        <div className="flex flex-col gap-4 p-5">
           <div className="flex flex-col gap-1">
             <h2 className="t-title-1">{ATHLETE.event}</h2>
             <p className="t-subhead text-ink-2">Lane {ATHLETE.lane}, {ATHLETE.venue}</p>
@@ -32,14 +32,14 @@ export default function MyDay() {
               </div>
             ))}
           </dl>
-          <ButtonLink href="/athlete/competition" className="w-full">Competition details</ButtonLink>
+          <ButtonLink href="/athlete/competition" transitionTypes={["nav-forward"]} className="w-full">Competition details</ButtonLink>
         </div>
       </Card>
 
       <Section title="Schedule">
         <ul className="flex flex-col rounded-[24px] bg-surface py-2">
           {daySchedule.map((s) => (
-            <li key={s.time} className="flex min-h-[60px] items-center gap-4 px-5">
+            <li key={s.time} className="flex min-h-[54px] items-center gap-4 px-5">
               <span className={`t-headline w-12 tabular-nums ${s.done ? "text-ink-2" : ""}`}>{s.time}</span>
               <span className="flex flex-1 flex-col gap-0.5">
                 <span className={`t-headline ${s.done ? "text-ink-2" : ""}`}>

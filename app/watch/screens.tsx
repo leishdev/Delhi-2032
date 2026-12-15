@@ -141,7 +141,7 @@ function CheckedIn() {
       <Top label="Call room" time="18:56" />
       <svg className="watch-pop absolute top-14 left-[72px]" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
         <circle cx="32" cy="32" r="32" fill="var(--accent-success)" />
-        <path d="M19 33L28 42L45 22" stroke="white" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path className="draw" style={{ ["--len" as string]: 40, animationDelay: "260ms" }} d="M19 33L28 42L45 22" stroke="white" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </svg>
       <p className="absolute top-[134px] left-0 w-full text-center text-[22px] leading-[1.1] font-bold" role="status">Checked in</p>
       <p className={`absolute top-[166px] left-0 w-full text-center ${grey}`}>Lane {ATHLETE.lane}, race at {ATHLETE.race}</p>
@@ -199,7 +199,7 @@ export function WatchScreens() {
     <>
       <section aria-labelledby="w-athlete">
         <h2 id="w-athlete" className="t-title-1 mb-2">Athlete</h2>
-        <div className="flex flex-wrap gap-x-10 gap-y-6">
+        <div className="stagger flex flex-wrap gap-x-10 gap-y-6">
           <CallRoom />
           <Bus />
           <Readiness />
@@ -208,7 +208,7 @@ export function WatchScreens() {
       </section>
       <section aria-labelledby="w-fan" className="mt-10">
         <h2 id="w-fan" className="t-title-1 mb-2">Spectator</h2>
-        <div className="flex flex-wrap gap-x-10 gap-y-6">
+        <div className="stagger flex flex-wrap gap-x-10 gap-y-6">
           <ToYourSeat />
           <LiveScore />
         </div>

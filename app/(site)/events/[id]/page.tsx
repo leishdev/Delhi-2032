@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Icon, type IconName } from "@/components/icons";
+import { Morph } from "@/components/motion";
 import { Photo } from "@/components/photo";
 import { SportTile } from "@/components/ui";
 import { eventPhoto } from "@/data/photos";
@@ -34,7 +35,9 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
 
   const details = (
     <>
-      <Photo photo={eventPhoto(e)} sizes="(max-width: 1024px) 100vw, 860px" priority className="aspect-[16/9] w-full rounded-[32px]" />
+      <Morph name={`web-event-${e.id}`}>
+        <Photo photo={eventPhoto(e)} sizes="(max-width: 1024px) 100vw, 860px" priority className="aspect-[16/9] w-full rounded-[32px]" />
+      </Morph>
       <div className="flex items-start gap-5">
         <SportTile sport={e.sport} size={64} className="mt-1 max-md:hidden" />
         <div className="flex flex-col gap-2">

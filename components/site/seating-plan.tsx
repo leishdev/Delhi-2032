@@ -10,7 +10,7 @@ const OFF = "#d1d1d6";
 export function SeatingPlan({ selected, oval, field, label }: { selected: CategoryId; oval: boolean; field: string; label: string }) {
   const main = selected === "B" ? ON : OFF;
   return (
-    <svg viewBox="0 0 520 291" role="img" aria-label={label} className="h-auto w-full">
+    <svg viewBox="0 0 520 291" role="img" aria-label={label} className="h-auto w-full [&_path]:transition-[fill] [&_path]:duration-300 [&_rect]:transition-[fill] [&_rect]:duration-300">
       {oval ? (
         <>
           <ellipse cx="260" cy="145.5" rx="246" ry="136" fill="var(--bg-sunken)" />

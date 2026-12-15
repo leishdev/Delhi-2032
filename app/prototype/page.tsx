@@ -16,14 +16,14 @@ const experiences: { href: string; title: string; device: string; photo: PhotoKe
 
 export default function PrototypeHub() {
   return (
-    <main className="fade-in mx-auto max-w-6xl px-6 py-14 md:px-12 md:py-20">
+    <main className="mx-auto max-w-6xl px-6 py-14 md:px-12 md:py-20">
       <Image src="/brand/emblem-olympic.svg" alt="Delhi 2032 emblem" width={44} height={60} priority className="h-[60px] w-auto" />
       <h1 className="t-web-display mt-8">Delhi 2032</h1>
       <p className="t-web-body mt-3 max-w-2xl text-ink-2">One Games for fans, athletes and coaches. Everything is clickable, and your choices are saved in this browser.</p>
-      <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="stagger mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {experiences.map((e, i) => (
           <li key={e.title}>
-            <Link href={e.href} className="press flex h-full flex-col overflow-hidden rounded-[24px] bg-surface">
+            <Link href={e.href} className="press zoom-img flex h-full flex-col overflow-hidden rounded-[24px] bg-surface">
               <Photo photo={photos[e.photo]} sizes="(max-width: 640px) 100vw, 380px" decorative priority={i < 3} className="aspect-[16/10]" />
               <span className="flex flex-col gap-0.5 p-5">
                 <span className="t-web-h3">{e.title}</span>

@@ -43,7 +43,7 @@ export default function Tickets() {
           {tickets.map((e) => {
             const t = e.ticket!;
             return (
-              <section key={e.id} aria-label={`Ticket for ${e.title}`} className="w-full shrink-0 snap-center px-4">
+              <section key={e.id} aria-label={`Ticket for ${e.title}`} className="ticket-focus w-full shrink-0 snap-center px-4">
                 <article className="overflow-hidden rounded-[24px] bg-surface">
                   <Photo photo={eventPhoto(e)} sizes="(max-width: 500px) 100vw, 370px" decorative className="h-[132px]" />
                   <div className="flex flex-col gap-4 px-5 pt-4 pb-5">

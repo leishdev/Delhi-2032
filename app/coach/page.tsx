@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { ButtonLink, SportTile } from "@/components/ui";
 import { ComposeButton } from "@/components/coach/compose";
+import { CountUp } from "@/components/motion";
 import { Photo } from "@/components/photo";
 import { photos } from "@/data/photos";
 import { nextRace, squad, squadStats, type Tone } from "@/data/coach";
@@ -18,10 +19,10 @@ export default function Squad() {
         <ComposeButton to="the squad" label="Message squad" />
       </header>
 
-      <ul className="flex gap-4 narrow:grid narrow:grid-cols-2 narrow:gap-3" aria-label="Today at a glance">
+      <ul className="stagger flex gap-4 narrow:grid narrow:grid-cols-2 narrow:gap-3" aria-label="Today at a glance">
         {squadStats.map((s) => (
           <li key={s.label} className="flex flex-1 flex-col gap-[2px] rounded-[24px] bg-surface px-5 py-4">
-            <span className="t-display-m">{s.value}</span>
+            <CountUp className="t-display-m tabular-nums" value={s.value} />
             <span className="t-footnote text-ink-2">{s.label}</span>
           </li>
         ))}
@@ -46,7 +47,7 @@ export default function Squad() {
                   className={`group relative transition-colors duration-150 ease-[var(--ease)] hover:bg-canvas focus-within:bg-canvas`}
                 >
                   <th scope="row" className="px-5 py-3 font-normal">
-                    <Link href={`/coach/athletes/${a.id}`} className="flex items-center gap-3 after:absolute after:inset-0 after:content-['']">
+                    <Link href={`/coach/athletes/${a.id}`} transitionTypes={["nav-forward"]} className="flex items-center gap-3 after:absolute after:inset-0 after:content-['']">
                       <span aria-hidden="true" className="t-footnote-strong flex size-9 shrink-0 items-center justify-center rounded-full bg-sunken">{a.initials}</span>
                       <span className="t-subhead-strong whitespace-nowrap">{a.name}</span>
                     </Link>
@@ -80,7 +81,7 @@ export default function Squad() {
               </div>
             ))}
           </dl>
-          <ButtonLink href={`/coach/athletes/${nextRace.athleteId}`} className="h-12! w-full">Open live view</ButtonLink>
+          <ButtonLink href={`/coach/athletes/${nextRace.athleteId}`} transitionTypes={["nav-forward"]} className="h-12! w-full">Open live view</ButtonLink>
         </section>
       </div>
     </div>

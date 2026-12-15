@@ -18,8 +18,8 @@ export default function Wayfinding() {
 
   return (
     <div
-      className="bleed-top fade-in flex flex-col bg-sunken"
-      style={{ height: "calc(100% + var(--status-h) + 74px + var(--home-indicator))", marginBottom: "calc(-74px - var(--home-indicator))" }}
+      className="bleed-top flex flex-col bg-sunken"
+      style={{ height: "calc(100% + var(--status-h) + var(--tab-space))", marginBottom: "calc(-1 * var(--tab-space))" }}
     >
       <div className="relative min-h-0 flex-1 overflow-hidden">
         <VenueMap className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[48%]" />
@@ -28,7 +28,7 @@ export default function Wayfinding() {
         </div>
       </div>
 
-      <section aria-label="Route to your seat" className="flex flex-col gap-4 rounded-t-[28px] bg-surface px-5 pt-6 pb-[calc(74px+var(--home-indicator))]">
+      <section aria-label="Route to your seat" className="sheet-up flex flex-col gap-4 rounded-t-[28px] bg-surface px-5 pt-6 pb-[var(--tab-space)]">
         <div aria-live="polite">
           <h1 className="t-title-1">{minutes} min to your seat</h1>
           <p className="t-subhead text-ink-2">450 m from where you are</p>

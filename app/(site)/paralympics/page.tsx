@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Paralympics", description: "The Delh
 export default function Paralympics() {
   return (
     <div className="fade-in mx-auto flex max-w-[1440px] flex-col items-center gap-10 px-5 py-12 md:px-10 lg:flex-row lg:gap-16 lg:px-20 lg:py-20">
-      <div className="flex flex-1 flex-col items-start gap-6">
+      <div className="stagger flex flex-1 flex-col items-start gap-6">
         <h1 className="t-web-display max-w-[620px]">The Paralympic Games</h1>
         <p className="t-web-body max-w-[560px] text-ink-2">
           Twenty-two sports, 24 August to 5 September 2032, at the same venues with the same step-free routes. Tickets go on sale after the Olympic Games.

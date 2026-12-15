@@ -2,29 +2,40 @@
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 
-const KEY = "d2032.navDepth";
+const KEY = "d2032.navStack";
 
-/** Called by the app shells on each route change, so Back knows whether there is an in-app page to return to. */
-export function recordNavigation(path: string) {
+function read(): string[] {
   try {
-    if (sessionStorage.getItem(KEY + ".last") === path) return; // same screen (reload or effect re-run)
-    sessionStorage.setItem(KEY + ".last", path);
-    sessionStorage.setItem(KEY, String(Number(sessionStorage.getItem(KEY) ?? 0) + 1));
+    return JSON.parse(sessionStorage.getItem(KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+function write(stack: string[]) {
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify(stack.slice(-30)));
   } catch {}
 }
 
-/** Back that works when a screen is opened straight from a shared link: falls back to a parent screen. */
+/** Called by the shells on each route change, so Back knows which in-app screen came before. */
+export function recordNavigation(path: string) {
+  const stack = read();
+  if (stack[stack.length - 1] === path) return; // same screen (reload or effect re-run)
+  if (stack[stack.length - 2] === path) stack.pop(); // the browser's own Back
+  else stack.push(path);
+  write(stack);
+}
+
+/**
+ * Back as a forward navigation tagged "nav-back", so the screen slides back the way it came.
+ * Opened straight from a shared link, it goes to a parent screen instead.
+ */
 export function useBack(fallback: string) {
   const router = useRouter();
   return useCallback(() => {
-    let depth = 0;
-    try {
-      depth = Number(sessionStorage.getItem(KEY) ?? 0);
-    } catch {}
-    if (depth > 1) {
-      sessionStorage.setItem(KEY, String(depth - 2));
-      sessionStorage.removeItem(KEY + ".last");
-      router.back();
-    } else router.push(fallback);
+    const stack = read();
+    const prev = stack.length > 1 ? stack[stack.length - 2] : fallback;
+    write(stack.slice(0, -2));
+    router.push(prev, { transitionTypes: ["nav-back"] });
   }, [router, fallback]);
 }

@@ -22,9 +22,9 @@ export default function Welcome() {
   const router = useRouter();
 
   return (
-    <div className="bleed-top fade-in flex h-[calc(100%+var(--status-h))] flex-col bg-surface" data-hero-dark>
-      <Photo photo={photos.indiaGate} sizes="(max-width: 500px) 100vw, 402px" priority className="min-h-[140px] flex-1" />
-      <div className="flex flex-col px-5 pt-6 pb-[max(24px,var(--home-indicator))]">
+    <div className="bleed-top flex h-[calc(100%+var(--status-h))] flex-col bg-surface" data-hero-dark>
+      <Photo photo={photos.indiaGate} sizes="(max-width: 500px) 100vw, 402px" priority className="settle-img min-h-[140px] flex-1" />
+      <div className="stagger flex flex-col px-5 pt-6 pb-[max(24px,var(--home-indicator))]">
         <h1 className="t-display-l">Welcome to Delhi 2032</h1>
         <p className="t-body mt-2 text-ink-2">How are you taking part?</p>
         <div role="radiogroup" aria-label="How you’re taking part" className="mt-5 flex flex-col gap-2">
@@ -55,7 +55,7 @@ export default function Welcome() {
           className="mt-5 w-full"
           onClick={() => {
             set({ role });
-            router.push(roles.find((r) => r.id === role)!.href);
+            router.push(roles.find((r) => r.id === role)!.href, { transitionTypes: ["nav-forward"] });
           }}
         >
           Continue

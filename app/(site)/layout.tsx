@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageTransition } from "@/components/motion";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 
@@ -11,7 +12,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Suspense>
         <SiteHeader />
       </Suspense>
-      <main id="main" className="flex-1">{children}</main>
+      <PageTransition name="site-page">
+        <main id="main" className="flex-1 pt-4">{children}</main>
+      </PageTransition>
       <SiteFooter />
     </div>
   );

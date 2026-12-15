@@ -26,20 +26,21 @@ export function SiteHeader() {
   }, [path]);
 
   return (
-    <header className="sticky top-0 z-40 bg-surface">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 py-3 md:px-10 lg:px-20 lg:py-5">
+    <header style={{ viewTransitionName: "site-header" }} className="sticky top-3 z-40 px-3 md:px-6">
+      <div className="mx-auto max-w-[1360px] rounded-[22px] bg-surface shadow-[0_10px_30px_rgba(29,29,31,0.08),0_1px_3px_rgba(29,29,31,0.06)]">
+      <div className="flex items-center justify-between gap-6 py-2 pr-2 pl-4 md:pl-5">
         <Link href="/" className="flex min-h-11 items-center gap-3 rounded-[12px]" aria-label="Delhi 2032 home">
           <Image src="/brand/emblem-olympic.svg" alt="" width={30} height={40} priority className="h-10 w-auto" />
           <span className="t-title-2 whitespace-nowrap">Delhi 2032</span>
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex gap-6 xl:gap-9">
+          <ul className="flex gap-1 xl:gap-2">
             {siteNav.map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
                   aria-current={path === n.href ? "page" : undefined}
-                  className="t-subhead-strong inline-flex min-h-11 items-center whitespace-nowrap text-ink-2 transition-colors duration-150 ease-[var(--ease)] hover:text-ink aria-[current=page]:text-ink"
+                  className="t-subhead-strong inline-flex min-h-11 items-center rounded-[12px] px-3 whitespace-nowrap text-ink-2 transition-colors duration-200 ease-[var(--ease)] hover:bg-canvas hover:text-ink aria-[current=page]:bg-canvas aria-[current=page]:text-ink"
                 >
                   {n.label}
                 </Link>
@@ -64,7 +65,7 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <nav id="site-menu" aria-label="Main" className="fade-in bg-surface px-5 pb-5 md:px-10 lg:hidden">
+        <nav id="site-menu" aria-label="Main" className="rise px-4 pb-4 md:px-5 lg:hidden">
           <ul className="flex flex-col">
             {siteNav.map((n) => (
               <li key={n.href}>
@@ -75,6 +76,7 @@ export function SiteHeader() {
           <Link href="/tickets" onClick={() => setOpen(false)} className={`${brandBtn} mt-4 h-14! w-full sm:hidden`}>Buy tickets</Link>
         </nav>
       )}
+      </div>
     </header>
   );
 }

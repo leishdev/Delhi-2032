@@ -18,7 +18,7 @@ export default function Accessibility() {
         <h1 className="t-web-display">Accessible Games</h1>
         <p className="t-web-body text-ink-2">Delhi 2032 is designed so everyone can get to their seat, follow the action and get home.</p>
       </header>
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="stagger grid gap-4 md:grid-cols-2">
         {items.map(([t, b]) => (
           <li key={t} className="flex flex-col gap-1 rounded-[24px] bg-surface p-6">
             <h2 className="t-web-h3">{t}</h2>

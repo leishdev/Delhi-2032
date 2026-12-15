@@ -1,17 +1,10 @@
 "use client";
 // Competition: countdown to the call room, a checklist that is remembered, and check-in.
+import { DrawTick } from "@/components/motion";
 import { Button, cx, IconButton, Screen, Section, Toast, useToast } from "@/components/ui";
 import { ATHLETE, callRoom, checklist, formatCountdown, MOCK_NOW } from "@/data/athlete";
 import { useMockClock } from "@/lib/clock";
 import { usePersisted } from "@/lib/settings";
-
-function Tick({ size = 14 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M2.5 7.5L5.5 10.5L11.5 3.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export function Competition() {
   const now = useMockClock(MOCK_NOW, 15000);
@@ -38,8 +31,8 @@ export function Competition() {
 
         {checkedIn ? (
           <div key="in" className="fade-in flex min-h-[156px] flex-col items-center justify-center gap-2 rounded-[24px] bg-surface p-5 text-center" role="status">
-            <span className="flex size-12 items-center justify-center rounded-full bg-success">
-              <Tick size={24} />
+            <span className="pop flex size-12 items-center justify-center rounded-full bg-success">
+              <DrawTick size={28} />
             </span>
             <p className="t-title-2">Checked in</p>
             <p className="t-subhead text-ink-2">Stay in {callRoom.name}, {callRoom.window}</p>
@@ -67,7 +60,7 @@ export function Competition() {
                         on ? "bg-success" : "bg-sunken",
                       )}
                     >
-                      {on && <Tick />}
+                      {on && <DrawTick size={18} width={2.6} />}
                     </span>
                     <span className="t-body flex-1">{c.label}</span>
                   </label>

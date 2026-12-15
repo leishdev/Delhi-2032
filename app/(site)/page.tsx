@@ -27,8 +27,8 @@ const btn = "press t-headline inline-flex h-14 items-center justify-center round
 export default function Home() {
   return (
     <>
-      <section aria-labelledby="hero-h" className={`${pad} fade-in grid items-center gap-10 py-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-16`}>
-        <div className="flex flex-col items-start gap-6">
+      <section aria-labelledby="hero-h" className={`${pad} grid items-center gap-10 py-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-16`}>
+        <div className="stagger flex flex-col items-start gap-6">
           <h1 id="hero-h" className="t-web-display max-w-[620px]">The Games come to Delhi</h1>
           <p className="t-web-body max-w-[520px] text-ink-2">
             Seventeen days of sport across 28 venues, 23 July to 8 August 2032. Tickets from ₹500.
@@ -38,7 +38,7 @@ export default function Home() {
             <Link href="/schedule" className={`${btn} bg-sunken`}>See the schedule</Link>
           </div>
         </div>
-        <Photo photo={photos.indiaGate} sizes="(max-width: 1024px) 100vw, 680px" priority className="aspect-[4/3] w-full rounded-[32px]" />
+        <Photo photo={photos.indiaGate} sizes="(max-width: 1024px) 100vw, 680px" priority className="settle-img aspect-[4/3] w-full rounded-[32px]" />
       </section>
 
       <section id="sports" aria-labelledby="sports-h" className={`${pad} flex scroll-mt-24 flex-col gap-8 pt-12 pb-16`}>
@@ -48,8 +48,8 @@ export default function Home() {
         </div>
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-5">
           {sportCards.map(({ sport, from }) => (
-            <li key={sport}>
-              <Link href={`/schedule?sport=${sport}`} className="press flex h-full flex-col overflow-hidden rounded-[24px] bg-surface">
+            <li key={sport} className="reveal">
+              <Link href={`/schedule?sport=${sport}`} className="press zoom-img flex h-full flex-col overflow-hidden rounded-[24px] bg-surface">
                 <Photo photo={photos[sportPhoto[sport]]} sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 260px" decorative className="aspect-[4/5]" />
                 <span className="flex items-center gap-3 p-4">
                   <SportTile sport={sport} size={40} />
@@ -68,8 +68,8 @@ export default function Home() {
         <h2 id="visit-h" className="t-web-h2">Plan your visit</h2>
         <ul className="grid gap-5 md:grid-cols-3">
           {visit.map((v) => (
-            <li key={v.title}>
-              <Link href={v.href} className="press flex h-full flex-col overflow-hidden rounded-[24px] bg-surface">
+            <li key={v.title} className="reveal">
+              <Link href={v.href} className="press zoom-img flex h-full flex-col overflow-hidden rounded-[24px] bg-surface">
                 <Photo photo={photos[v.photo]} sizes="(max-width: 768px) 100vw, 430px" decorative className="aspect-[16/10]" />
                 <span className="flex flex-col gap-1 p-6">
                   <span className="t-web-h3">{v.title}</span>

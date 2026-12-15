@@ -3,6 +3,7 @@
 // Payment is a prototype step: it asks only for a method and never collects card or bank details.
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
+import { DrawTick } from "@/components/motion";
 import { SportTile } from "@/components/ui";
 import { getEvent } from "@/data/events";
 import { CART_KEY, ORDERS_KEY, categories, rupees, venueInfo, type Cart, type Order } from "@/data/web";
@@ -196,8 +197,8 @@ function Confirmation({ order, eventTitle, when, venue, gate, headingRef }: {
   order: Order; eventTitle: string; when: string; venue: string; gate: string; headingRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
   return (
-    <section aria-labelledby="done-h" className="flex w-full flex-col items-start gap-6">
-      <span aria-hidden="true" className="fade-in flex size-14 items-center justify-center rounded-full bg-success text-[26px] text-white">✓</span>
+    <section aria-labelledby="done-h" className="stagger flex w-full flex-col items-start gap-6">
+      <span aria-hidden="true" className="pop flex size-14 items-center justify-center rounded-full bg-success"><DrawTick size={30} /></span>
       <div className="flex flex-col gap-2">
         <h1 id="done-h" ref={headingRef} tabIndex={-1} className="t-web-h2 outline-none">You’re going to the {eventTitle}</h1>
         <p className="t-web-body text-ink-2">{when}, {venue}</p>

@@ -78,12 +78,94 @@
   }
 }
 
-/* Motion: one curve, opacity and press feedback only. */
+/* ---------- Motion ----------
+   Transform and opacity only, so nothing reflows. One ease-out curve for most things,
+   one gentle spring (about 2% overshoot) for things that move to a new place. */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.2%, 1);
+}
+
 /* Starts at 1%, not 0, so the browser counts the page as painted straight away. */
 @keyframes fade-in { from { opacity: 0.01; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0.01; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0.01; transform: scale(0.6); } 100% { opacity: 1; transform: none; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes draw { from { stroke-dashoffset: var(--len, 40); } to { stroke-dashoffset: 0; } }
+@keyframes settle { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(48px); opacity: 0.01; } to { transform: none; opacity: 1; } }
+
 .fade-in { animation: fade-in 200ms var(--ease) both; }
-.press { transition: transform 150ms var(--ease), background-color 150ms var(--ease); }
-.press:active { transform: scale(0.98); }
+.rise { animation: rise 520ms var(--ease-out-expo) both; }
+.pop { animation: pop 480ms var(--spring) both; }
+.grow-x { transform-origin: left center; animation: grow-x 900ms var(--ease-out-expo) 150ms both; }
+.grow-y { transform-origin: bottom center; animation: grow-y 700ms var(--ease-out-expo) both; }
+.draw { stroke-dasharray: var(--len, 40); animation: draw 420ms var(--ease-out-expo) 120ms both; }
+.settle, .settle-img img { animation: settle 1400ms var(--ease-out-expo) both; }
+.sheet-up { animation: sheet-up 560ms var(--ease-out-expo) 80ms both; }
+
+/* Children arrive one after another, 45 ms apart. .stagger-2 does the same one level deeper. */
+:is(.stagger > *, .stagger-2 > * > *) { animation: rise 520ms var(--ease-out-expo) both; }
+:is(.stagger > *, .stagger-2 > * > *):nth-child(2) { animation-delay: 45ms; }
+:is(.stagger > *, .stagger-2 > * > *):nth-child(3) { animation-delay: 90ms; }
+:is(.stagger > *, .stagger-2 > * > *):nth-child(4) { animation-delay: 135ms; }
+:is(.stagger > *, .stagger-2 > * > *):nth-child(5) { animation-delay: 180ms; }
+:is(.stagger > *, .stagger-2 > * > *):nth-child(6) { animation-delay: 225ms; }
+:is(.stagger > *, .stagger-2 > * > *):nth-child(7) { animation-delay: 270ms; }
+:is(.stagger > *, .stagger-2 > * > *):nth-child(n + 8) { animation-delay: 315ms; }
+
+/* Press feedback: quick down, springy release. */
+.press { transition: transform 420ms var(--spring), background-color 150ms var(--ease), color 150ms var(--ease); }
+.press:active { transform: scale(0.97); transition-duration: 120ms; transition-timing-function: var(--ease); }
+
+/* Live dot: a soft ring that keeps expanding. */
+.live-dot { position: relative; }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: var(--accent-live); animation: pulse-ring 1600ms var(--ease) infinite; }
+
+/* Sliding selection used by the tab bar, segmented controls and the day picker. */
+.slider-thumb { transition: transform 460ms var(--spring), translate 460ms var(--spring); }
+
+/* Photos zoom gently on hover (pointer devices only); the card itself stays still. */
+@media (hover: hover) {
+  .zoom-img img { transition: transform 700ms var(--ease-out-expo); }
+  .zoom-img:hover img { transform: scale(1.04); }
+}
+
+/* Scroll-driven motion: runs off the scroll position, so it is smooth and stops when you stop. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes ticket-focus { 0%, 100% { transform: scale(0.92); } 50% { transform: none; } }
+    .ticket-focus { animation: ticket-focus linear both; animation-timeline: view(inline); animation-range: cover; }
+    @keyframes hero-drift { to { transform: translateY(80px) scale(1.06); } }
+    .hero-drift img { animation: hero-drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  }
+}
+
+/* ---------- Page transitions (React <ViewTransition>) ---------- */
+::view-transition { pointer-events: none; }
+::view-transition-old(.page-cross) { animation: 140ms var(--ease) both fade-out; }
+::view-transition-new(.page-cross) { animation: 240ms var(--ease) 60ms both fade-in-vt; }
+/* Screens are clipped to their own area while they move. */
+::view-transition-group(phone-page) { overflow: clip; border-radius: 55px; }
+::view-transition-group(coach-page), ::view-transition-group(site-page) { overflow: clip; }
+@media (max-width: 499.98px) { ::view-transition-group(phone-page) { border-radius: 0; } }
+::view-transition-old(.nav-forward) { --slide: -48px; animation: 160ms var(--ease) both fade-out, 420ms var(--ease-out-expo) both slide-out; }
+::view-transition-new(.nav-forward) { --slide: 48px; animation: 260ms var(--ease) 80ms both fade-in-vt, 420ms var(--ease-out-expo) both slide-in; }
+::view-transition-old(.nav-back) { --slide: 48px; animation: 160ms var(--ease) both fade-out, 420ms var(--ease-out-expo) both slide-out; }
+::view-transition-new(.nav-back) { --slide: -48px; animation: 260ms var(--ease) 80ms both fade-in-vt, 420ms var(--ease-out-expo) both slide-in; }
+::view-transition-group(.morph) { animation-duration: 460ms; animation-timing-function: var(--ease-out-expo); }
+::view-transition-image-pair(.morph) { isolation: isolate; }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in-vt { from { opacity: 0; } }
+@keyframes slide-out { to { translate: var(--slide); } }
+@keyframes slide-in { from { translate: var(--slide); } }
+/* Navigation stays put while the content moves. */
+::view-transition-group(app-nav), ::view-transition-group(site-header), ::view-transition-group(coach-nav) { animation: none; z-index: 100; }
+::view-transition-old(app-nav), ::view-transition-old(site-header), ::view-transition-old(coach-nav) { display: none; }
+::view-transition-new(app-nav), ::view-transition-new(site-header), ::view-transition-new(coach-nav) { animation: none; }
 
 /* ---------- Device frames ---------- */
 .phone-stage, .ipad-stage {
@@ -94,9 +176,9 @@
 .phone-device { position: relative; width: 426px; height: 898px; transform: scale(var(--s, 1)); transform-origin: top left; }
 .phone-screen {
   position: absolute; left: 12px; top: 12px; width: 402px; height: 874px; border-radius: 55px;
-  overflow: hidden; background: var(--bg-canvas); --home-indicator: 34px; --status-h: 54px; isolation: isolate;
+  overflow: hidden; background: var(--bg-canvas); --home-indicator: 34px; --status-h: 54px; --tab-space: calc(84px + var(--home-indicator)); isolation: isolate;
 }
-.phone-scroll { height: 100%; overflow-y: auto; overscroll-behavior: none; padding-top: var(--status-h); padding-bottom: calc(74px + var(--home-indicator)); scrollbar-width: none; }
+.phone-scroll { height: 100%; overflow-y: auto; overscroll-behavior: none; padding-top: var(--status-h); padding-bottom: var(--tab-space); scrollbar-width: none; }
 .phone-scroll::-webkit-scrollbar { display: none; }
 .phone-scroll[data-bare] { padding-bottom: 0; }
 /* Full-bleed heroes run under the status bar */
@@ -109,7 +191,7 @@
   .phone-scale, .phone-device { width: 100%; height: 100dvh; transform: none; }
   .phone-screen {
     position: relative; inset: 0; width: 100%; height: 100dvh; border-radius: 0;
-    --home-indicator: env(safe-area-inset-bottom, 0px); --status-h: env(safe-area-inset-top, 0px);
+    --home-indicator: env(safe-area-inset-bottom, 0px); --status-h: env(safe-area-inset-top, 0px); --tab-space: calc(96px + var(--home-indicator));
   }
   .phone-bezel, .phone-screen .device-chrome { display: none; }
 }
@@ -140,8 +222,10 @@ body {
 h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+  .live-dot::after { display: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 
-/* Watch: success check fades in once. */
-.watch-pop { animation: fade-in 200ms var(--ease) both; }
+/* Watch: success check pops in once. */
+.watch-pop { animation: pop 480ms var(--spring) both; transform-origin: center; }

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CoachBack, DebriefNote } from "@/components/coach/bits";
 import { ComposeButton } from "@/components/coach/compose";
+import { CountUp } from "@/components/motion";
 import { Photo } from "@/components/photo";
 import { photos } from "@/data/photos";
 import { medalColor } from "@/data/results";
@@ -25,7 +26,7 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
   const today = a.week.length - 1;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <CoachBack />
@@ -43,14 +44,14 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
           {a.result ? (
             <div className="flex items-center gap-4">
               <span
-                className={`t-title-1 flex size-14 shrink-0 items-center justify-center rounded-full ${medalColor[a.result.place] ? "text-white" : "bg-sunken text-ink"}`}
+                className={`pop t-title-1 flex size-14 shrink-0 items-center justify-center rounded-full ${medalColor[a.result.place] ? "text-white" : "bg-sunken text-ink"}`}
                 style={{ background: medalColor[a.result.place] }}
                 aria-label={medalName[a.result.place] ? `${medalName[a.result.place]}, place ${a.result.place}` : `Place ${a.result.place}`}
               >
                 {a.result.place}
               </span>
               <div>
-                <p className="t-num-xl">{a.result.mark}</p>
+                <p className="t-num-xl"><CountUp value={a.result.mark} /></p>
                 <p className="t-subhead text-ink-2">{a.result.note}</p>
               </div>
             </div>
@@ -65,7 +66,7 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
 
         <section aria-labelledby="ready-h" className="flex w-[380px] shrink-0 flex-col gap-4 rounded-[24px] bg-surface p-5 narrow:w-full">
           <h2 id="ready-h" className="t-title-2">Readiness, last 7 days</h2>
-          <ol className="flex h-[124px] items-end gap-3.5">
+          <ol className="flex h-[112px] items-end gap-3.5">
             {a.week.map((d, i) => (
               <li key={d.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
                 <span className={`t-caption ${i === today ? "text-ink" : "text-ink-2"}`}>
@@ -73,8 +74,8 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`w-7 rounded-[6px] ${i === today ? "bg-success" : "bg-sunken"}`}
-                  style={{ height: Math.max(8, (d.score - 60) * 3.6) }}
+                  className={`grow-y w-7 rounded-[6px] ${i === today ? "bg-success" : "bg-sunken"}`}
+                  style={{ height: Math.max(8, (d.score - 60) * 3.6), animationDelay: `${i * 60}ms` }}
                 />
                 <span aria-hidden="true" className="t-caption text-ink-2">{d.day}</span>
               </li>
@@ -98,9 +99,9 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
             <tbody>
               {a.splits.rows.map((s) => (
                 <tr key={s.label} className={`t-subhead`}>
-                  <th scope="row" className="t-subhead-strong py-3 text-left">{s.label}</th>
-                  <td className="t-subhead-strong py-3 text-right tabular-nums">{s.time}</td>
-                  <td className="py-3 text-right text-ink-2 tabular-nums">{s.best}</td>
+                  <th scope="row" className="t-subhead-strong py-2.5 text-left">{s.label}</th>
+                  <td className="t-subhead-strong py-2.5 text-right tabular-nums">{s.time}</td>
+                  <td className="py-2.5 text-right text-ink-2 tabular-nums">{s.best}</td>
                   <td className={`t-subhead-strong py-3 text-right tabular-nums ${s.diff.startsWith("−") ? "text-success-ink" : "text-ink-2"}`}>{s.diff}</td>
                 </tr>
               ))}

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef } from "react";
 import { Icon } from "@/components/icons";
 import type { Sport } from "@/components/pictograms";
+import { Morph } from "@/components/motion";
 import { Photo } from "@/components/photo";
 import { SportTile } from "@/components/ui";
 import { scheduleDays } from "@/data/events";
@@ -98,12 +99,12 @@ function EventListView({ mode, sport, day, q, setParam = () => {}, searchRef, on
           <h2 id={`d-${d.id}`} className="t-web-h3">
             {new Date(d.id + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
           </h2>
-          <ul className="flex flex-col overflow-hidden rounded-[24px] bg-surface py-2">
+          <ul className="stagger flex flex-col overflow-hidden rounded-[24px] bg-surface py-2">
             {list.filter((e) => e.date === d.id).map((e) => (
               <li key={e.id}>
-                <Link href={`/events/${e.id}`} className="press flex min-h-[80px] items-center gap-4 px-4 py-2 transition-colors duration-150 ease-[var(--ease)] hover:bg-canvas md:px-6">
+                <Link href={`/events/${e.id}`} transitionTypes={["nav-forward"]} className="press flex min-h-[80px] items-center gap-4 px-4 py-2 transition-colors duration-150 ease-[var(--ease)] hover:bg-canvas md:px-6">
                   <span className="t-headline w-12 shrink-0 tabular-nums">{e.start}</span>
-                  <Photo photo={eventPhoto(e)} sizes="64px" decorative className="size-16 shrink-0 rounded-[16px] max-sm:hidden" />
+                  <span className="shrink-0 max-sm:hidden"><Morph name={`web-event-${e.id}`}><Photo photo={eventPhoto(e)} sizes="64px" decorative className="size-16 rounded-[16px]" /></Morph></span>
                   <SportTile sport={e.sport} size={48} className="sm:hidden" />
                   <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
                     <span className="t-headline">{e.title}</span>

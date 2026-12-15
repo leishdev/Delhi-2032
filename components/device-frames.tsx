@@ -2,6 +2,7 @@
 // Device frames from Figma "Device mockups" (30:196). Bezel SVGs are rings with a transparent screen,
 // so the live screen sits underneath at the offsets given in each component's Figma description.
 import { useEffect, useState, type ReactNode } from "react";
+import { PageTransition } from "./motion";
 
 /** Scale factor so a w×h device fits the viewport (never upscales). */
 function useFit(w: number, h: number, pad = 48) {
@@ -50,7 +51,9 @@ export function PhoneFrame({ children, overlay, bare }: { children: ReactNode; o
         <div className="phone-device">
           <div className="phone-screen">
             <StatusBar />
-            <main className="phone-scroll" id="screen-scroll" data-bare={bare || undefined}>{children}</main>
+            <PageTransition name="phone-page">
+              <main className="phone-scroll" id="screen-scroll" data-bare={bare || undefined}>{children}</main>
+            </PageTransition>
             {overlay}
             <HomeIndicator />
           </div>

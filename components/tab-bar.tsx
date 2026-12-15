@@ -1,5 +1,5 @@
 "use client";
-// Docked tab bar: solid white, icon over label, the current tab in ink and bold.
+// Floating tab bar: a solid white card above the home indicator; a highlight slides to the current tab.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "./icons";
@@ -24,27 +24,40 @@ export const athleteTabs: Tab[] = [
 
 export function TabBar({ tabs, label }: { tabs: Tab[]; label: string }) {
   const path = usePathname() ?? "";
+  const active = tabs.findIndex((t) => t.match(path));
   return (
     <nav
       aria-label={label}
-      className="absolute inset-x-0 bottom-0 z-20 flex justify-around bg-surface px-2 pt-1.5 pb-[max(6px,var(--home-indicator,0px))]"
+      style={{ viewTransitionName: "app-nav" }}
+      className="absolute inset-x-3 bottom-[max(12px,calc(var(--home-indicator,0px)-6px))] z-20 rounded-[26px] bg-surface p-1.5 shadow-[0_10px_30px_rgba(29,29,31,0.12),0_1px_3px_rgba(29,29,31,0.08)]"
     >
-      {tabs.map((t) => {
-        const on = t.match(path);
-        return (
-          <Link
-            key={t.href}
-            href={t.href}
-            aria-current={on ? "page" : undefined}
-            className={`flex h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-[13px] transition-colors duration-150 ease-[var(--ease)] ${
-              on ? "font-semibold text-ink" : "font-medium text-ink-2"
-            }`}
-          >
-            <Icon name={t.icon} size={24} />
-            {t.label}
-          </Link>
-        );
-      })}
+      <div className="relative flex">
+        {active >= 0 && (
+          <span
+            aria-hidden="true"
+            className="slider-thumb absolute inset-y-0 left-0 rounded-[20px] bg-canvas"
+            style={{ width: `${100 / tabs.length}%`, transform: `translateX(${active * 100}%)` }}
+          />
+        )}
+        {tabs.map((t, i) => {
+          const on = i === active;
+          return (
+            <Link
+              key={t.href}
+              href={t.href}
+              aria-current={on ? "page" : undefined}
+              className={`relative flex h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-[13px] transition-colors duration-200 ease-[var(--ease)] ${
+                on ? "font-semibold text-ink" : "font-medium text-ink-2"
+              }`}
+            >
+              <span key={on ? "on" : "off"} className={on ? "pop" : ""}>
+                <Icon name={t.icon} size={24} />
+              </span>
+              {t.label}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }

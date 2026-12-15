@@ -2,6 +2,7 @@
 // Event: a full-width photo, the facts in one card, two actions at the bottom.
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
+import { Morph } from "@/components/motion";
 import { Photo } from "@/components/photo";
 import { Button, ButtonLink, IconButton } from "@/components/ui";
 import { longDate, type GamesEvent } from "@/data/events";
@@ -26,15 +27,17 @@ export function EventDetail({ event: e }: { event: GamesEvent }) {
   const t = e.ticket;
   const day = longDate(e.date).replace(",", "");
   return (
-    <div className="fade-in flex min-h-full flex-col">
+    <div className="flex min-h-full flex-col">
       <div className="bleed-top relative h-[300px] shrink-0" data-hero-dark>
-        <Photo photo={eventPhoto(e)} sizes="(max-width: 500px) 100vw, 402px" priority className="absolute inset-0" />
+        <Morph name={`event-${e.id}`}>
+          <Photo photo={eventPhoto(e)} sizes="(max-width: 500px) 100vw, 402px" priority className="hero-drift absolute inset-0" />
+        </Morph>
         <div className="absolute inset-x-4 top-[calc(var(--status-h)+4px)] flex justify-between">
           <IconButton icon="back" label="Back" onClick={back} />
           <IconButton icon="share" label="Share" onClick={() => navigator.share?.({ title: e.title, url: location.href }).catch(() => {})} />
         </div>
       </div>
-      <div className="flex flex-1 flex-col gap-5 px-4 pt-6 pb-6">
+      <div className="stagger relative flex flex-1 flex-col gap-5 bg-canvas px-4 pt-6 pb-6">
         <div className="flex flex-col gap-1 px-1">
           <h1 className="t-display-m">{e.title}</h1>
           <p className="t-body text-ink-2">

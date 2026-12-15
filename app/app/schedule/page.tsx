@@ -34,13 +34,13 @@ export default function Schedule() {
         options={[{ value: "all", label: "All" }, { value: "following", label: "Following" }, { value: "mine", label: "My tickets" }]}
       />
       {list.length ? (
-        <GroupedList key={`${day}-${filter}`} className="fade-in">
+        <GroupedList key={`${day}-${filter}`} className="stagger">
           {list.map((e) => (
-            <EventRow key={e.id} photo={eventPhoto(e)} sport={e.sport} title={e.title} subtitle={subtitle(e)} trailing={e.start} href={`/app/events/${e.id}`} />
+            <EventRow key={e.id} photo={eventPhoto(e)} sport={e.sport} title={e.title} subtitle={subtitle(e)} trailing={e.start} href={`/app/events/${e.id}`} morph={`event-${e.id}`} />
           ))}
         </GroupedList>
       ) : (
-        <p className="t-body fade-in rounded-[24px] bg-surface px-5 py-8 text-center text-ink-2">
+        <p className="t-body rise rounded-[24px] bg-surface px-5 py-8 text-center text-ink-2">
           {filter === "mine" ? "No tickets on this day" : "Nothing you follow on this day"}
         </p>
       )}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "./icons";
 import { Pictogram, type Sport } from "./pictograms";
+import { Morph } from "./motion";
 import { Photo } from "./photo";
 import type { PhotoDef } from "@/data/photos";
 
@@ -59,11 +60,17 @@ export function GroupedList({ children, className, as: As = "ul" }: { children: 
 
 /* Event row: photo, title, one line of detail, trailing value. */
 export function EventRow({
-  sport, title, subtitle, trailing, href, dimmed, live, photo,
-}: { sport: Sport; title: string; subtitle?: string; trailing?: ReactNode; href?: string; dimmed?: boolean; live?: boolean; photo?: PhotoDef }) {
+  sport, title, subtitle, trailing, href, dimmed, live, photo, morph,
+}: { sport: Sport; title: string; subtitle?: string; trailing?: ReactNode; href?: string; dimmed?: boolean; live?: boolean; photo?: PhotoDef; morph?: string }) {
   const inner = (
     <>
-      {photo ? <Photo photo={photo} sizes="56px" decorative className="size-14 shrink-0 rounded-[14px]" /> : <SportTile sport={sport} size={56} />}
+      {photo ? (
+        morph ? (
+          <Morph name={morph}><Photo photo={photo} sizes="56px" decorative className="size-14 shrink-0 rounded-[14px]" /></Morph>
+        ) : (
+          <Photo photo={photo} sizes="56px" decorative className="size-14 shrink-0 rounded-[14px]" />
+        )
+      ) : <SportTile sport={sport} size={56} />}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className={cx("t-headline line-clamp-2", dimmed && "text-ink-2")}>{title}</span>
         {subtitle && <span className="t-subhead truncate text-ink-2">{subtitle}</span>}
@@ -75,7 +82,7 @@ export function EventRow({
   const cls = "flex min-h-[72px] items-center gap-3.5 px-4 py-2";
   return (
     <li className="list-none">
-      {href ? <Link href={href} className={cx(cls, "press active:bg-canvas")}>{inner}</Link> : <div className={cls}>{inner}</div>}
+      {href ? <Link href={href} transitionTypes={["nav-forward"]} className={cx(cls, "press active:bg-canvas")}>{inner}</Link> : <div className={cls}>{inner}</div>}
     </li>
   );
 }
@@ -84,7 +91,7 @@ export function EventRow({
 export function LivePill({ label = "Live" }: { label?: string }) {
   return (
     <span className="t-footnote-strong inline-flex shrink-0 items-center gap-1.5 text-live-ink">
-      <span className="size-2 rounded-full bg-live" aria-hidden="true" />
+      <span className="live-dot size-2 rounded-full bg-live" aria-hidden="true" />
       {label}
     </span>
   );
@@ -111,7 +118,12 @@ export function SegmentedControl<T extends string>({
   options, value, onChange, label,
 }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex rounded-[14px] bg-sunken p-1">
+    <div role="radiogroup" aria-label={label} className="relative flex rounded-[14px] bg-sunken p-1">
+      <span
+        aria-hidden="true"
+        className="slider-thumb absolute inset-y-1 left-1 rounded-[10px] bg-surface shadow-[0_1px_3px_rgba(29,29,31,0.10)]"
+        style={{ width: `calc((100% - 8px) / ${options.length})`, transform: `translateX(${Math.max(0, options.findIndex((o) => o.value === value)) * 100}%)` }}
+      />
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -122,8 +134,8 @@ export function SegmentedControl<T extends string>({
             aria-checked={on}
             onClick={() => onChange(o.value)}
             className={cx(
-              "t-subhead-strong min-h-10 flex-1 rounded-[10px] px-2 transition-colors duration-150 ease-[var(--ease)]",
-              on ? "bg-surface text-ink" : "text-ink-2",
+              "t-subhead-strong relative min-h-10 flex-1 rounded-[10px] px-2 transition-colors duration-200 ease-[var(--ease)]",
+              on ? "text-ink" : "text-ink-2",
             )}
           >
             {o.label}
@@ -154,7 +166,7 @@ export function Toggle({
     >
       <span
         className={cx(
-          "rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.12)] transition-transform duration-200 ease-[var(--ease)]",
+          "slider-thumb rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.12)]",
           sm ? "size-6" : "size-[27px]",
           checked && (sm ? "translate-x-[18px]" : "translate-x-5"),
         )}
@@ -168,7 +180,12 @@ export function DateStrip({
   days, value, onChange,
 }: { days: { id: string; day: string; date: string }[]; value: string; onChange: (id: string) => void }) {
   return (
-    <div role="radiogroup" aria-label="Choose a day" className="flex justify-between gap-1">
+    <div role="radiogroup" aria-label="Choose a day" className="relative flex justify-between gap-1 rounded-[18px] bg-surface p-1">
+      <span
+        aria-hidden="true"
+        className="slider-thumb absolute inset-y-1 left-1 rounded-[14px] bg-inverse"
+        style={{ width: `calc((100% - 8px - ${(days.length - 1) * 4}px) / ${days.length})`, transform: `translateX(calc(${Math.max(0, days.findIndex((d) => d.id === value))} * (100% + 4px)))` }}
+      />
       {days.map((d) => {
         const on = d.id === value;
         return (
@@ -180,8 +197,8 @@ export function DateStrip({
             aria-label={`${d.day} ${d.date}`}
             onClick={() => onChange(d.id)}
             className={cx(
-              "flex h-16 flex-1 flex-col items-center justify-center gap-0.5 rounded-[16px] transition-colors duration-150 ease-[var(--ease)]",
-              on ? "bg-inverse text-white" : "bg-surface text-ink",
+              "relative flex h-[60px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[14px] transition-colors duration-200 ease-[var(--ease)]",
+              on ? "text-white" : "text-ink",
             )}
           >
             <span className={cx("t-footnote", !on && "text-ink-2")}>{d.day}</span>
@@ -243,7 +260,7 @@ export function IconButton({
     </span>
   );
   return href ? (
-    <Link href={href} aria-label={label} className={cls}>{inner}</Link>
+    <Link href={href} aria-label={label} transitionTypes={icon === "back" ? ["nav-back"] : undefined} className={cls}>{inner}</Link>
   ) : (
     <button type="button" aria-label={label} onClick={onClick} className={cls}>{inner}</button>
   );
@@ -251,7 +268,7 @@ export function IconButton({
 
 /* Screen body: 16 side margins, sections 24 apart, fades in once. */
 export function Screen({ children, gap = 24, className }: { children: ReactNode; gap?: number; className?: string }) {
-  return <div className={cx("fade-in flex flex-col px-4 pt-2", className)} style={{ gap }}>{children}</div>;
+  return <div className={cx("stagger flex flex-col px-4 pt-2", className)} style={{ gap }}>{children}</div>;
 }
 export function Section({ title, href, linkLabel, children }: { title: string; href?: string; linkLabel?: string; children: ReactNode }) {
   return (
@@ -265,8 +282,8 @@ export function Section({ title, href, linkLabel, children }: { title: string; h
 /* Toast: just above the tab bar. */
 export function Toast({ message }: { message: string | null }) {
   return (
-    <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-[calc(80px+var(--home-indicator,0px))] z-30 flex justify-center">
-      {message && <span className="fade-in t-subhead-strong rounded-[14px] bg-inverse px-4 py-3 text-white">{message}</span>}
+    <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-[var(--tab-space,96px)] z-30 flex justify-center">
+      {message && <span className="rise t-subhead-strong rounded-[14px] bg-inverse px-4 py-3 text-white">{message}</span>}
     </div>
   );
 }
