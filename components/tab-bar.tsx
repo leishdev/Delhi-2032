@@ -1,5 +1,5 @@
 "use client";
-// Floating tab bar (fan 4:268, athlete 20:807): 370×64, white 86% + blur 24, active = red on sunken pill.
+// Docked tab bar: solid white, icon over label, the current tab in ink and bold.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "./icons";
@@ -27,7 +27,7 @@ export function TabBar({ tabs, label }: { tabs: Tab[]; label: string }) {
   return (
     <nav
       aria-label={label}
-      className="absolute inset-x-4 bottom-[calc(8px+var(--home-indicator,0px))] z-20 mx-auto flex h-16 max-w-[370px] items-center justify-between rounded-full border border-white/90 bg-white/86 px-1.5 shadow-[0_8px_14px_rgba(26,20,13,0.12)] backdrop-blur-[24px]"
+      className="absolute inset-x-0 bottom-0 z-20 flex justify-around bg-surface px-2 pt-1.5 pb-[max(6px,var(--home-indicator,0px))]"
     >
       {tabs.map((t) => {
         const on = t.match(path);
@@ -36,11 +36,11 @@ export function TabBar({ tabs, label }: { tabs: Tab[]; label: string }) {
             key={t.href}
             href={t.href}
             aria-current={on ? "page" : undefined}
-            className={`flex h-[52px] w-[68px] flex-col items-center justify-center gap-[2px] rounded-full text-[12px] leading-4 transition-colors duration-200 ease-out ${
-              on ? "bg-sunken font-semibold text-live-ink" : "font-medium text-ink"
+            className={`flex h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-[13px] transition-colors duration-150 ease-[var(--ease)] ${
+              on ? "font-semibold text-ink" : "font-medium text-ink-2"
             }`}
           >
-            <Icon name={t.icon} />
+            <Icon name={t.icon} size={24} />
             {t.label}
           </Link>
         );

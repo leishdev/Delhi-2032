@@ -1,23 +1,24 @@
 @import "tailwindcss";
 @custom-variant narrow (@media (max-width: 899px));
 
-/* Delhi 2032 tokens — confirmed against Figma variables (Primitives / Semantic) */
+/* Delhi 2032 design system, v2: solid colours only, one type family, no tracking, no gradients. */
 :root {
-  --bg-canvas: #f5f4f1;
-  --bg-surface: #ffffff;
-  --bg-sunken: #eceae5;
-  --bg-inverse: #222e1d;
-  --border-subtle: #e2dfd8;
-  --text-primary: #1a1712;
-  --text-secondary: #6b675f; /* Figma text/secondary; 5.1:1 on canvas */
-  --text-tertiary: #7a7468; /* 4.6:1 on white */
+  --bg-canvas: #f2f2f5;     /* screen background */
+  --bg-surface: #ffffff;    /* cards */
+  --bg-sunken: #e6e6eb;     /* secondary buttons, inputs, selected segment track */
+  --bg-inverse: #1d1d1f;    /* selected states, toasts */
+  --border-subtle: #e6e6eb;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6b6b70; /* 4.9:1 on canvas, 5.4:1 on white */
+  --text-tertiary: #6b6b70;
   --text-on-color: #ffffff;
-  --text-on-brand: #1a1712;
-  --accent-brand: #f9af1c;
+  --text-on-brand: #1d1d1f;
+  --accent-brand: #f9af1c;  /* saffron: the main action */
   --accent-primary: #ed1c24;
-  --accent-live: #ed1c24;
-  --accent-success: #009444;
+  --accent-live: #ed1c24;   /* live only */
+  --accent-success: #009444;/* success only */
 
+  /* Sport colours appear only on pictogram tiles. */
   --sport-athletics: #9f383f;
   --sport-swimming: #204c79;
   --sport-badminton: #009444;
@@ -29,7 +30,9 @@
   --medal-bronze: #c27a3a;
 
   --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-rounded: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", var(--font-inter), system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @theme inline {
@@ -44,41 +47,42 @@
   --color-brand: var(--accent-brand);
   --color-live: var(--accent-primary);
   --color-success: var(--accent-success);
-  /* Text-only shades of red and green: the brand fills fail 4.5:1 as small text on light grounds. */
   --color-live-ink: #c8161d;
   --color-success-ink: #007a37;
   --font-sans: var(--font-system);
   --font-rounded: var(--font-rounded);
 }
 
+/* Type scale: Apple sizes, zero letter-spacing, no italics or capitals. */
 @layer components {
-  .t-display-l { font-weight: 700; font-size: 34px; line-height: 41px; letter-spacing: -0.6px; }
-  .t-display-m { font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.4px; }
-  .t-title-1 { font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: -0.3px; }
-  .t-title-2 { font-weight: 600; font-size: 20px; line-height: 25px; letter-spacing: -0.3px; }
-  .t-headline { font-weight: 600; font-size: 17px; line-height: 22px; letter-spacing: -0.4px; }
-  .t-body { font-weight: 400; font-size: 17px; line-height: 22px; letter-spacing: -0.4px; }
-  .t-subhead { font-weight: 400; font-size: 15px; line-height: 20px; letter-spacing: -0.2px; }
-  .t-subhead-strong { font-weight: 600; font-size: 15px; line-height: 20px; letter-spacing: -0.2px; }
-  .t-footnote { font-weight: 400; font-size: 13px; line-height: 18px; letter-spacing: -0.1px; }
-  .t-footnote-strong { font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.1px; }
+  .t-display-l { font-weight: 700; font-size: 34px; line-height: 41px; }
+  .t-display-m { font-weight: 700; font-size: 28px; line-height: 34px; }
+  .t-title-1 { font-weight: 700; font-size: 22px; line-height: 28px; }
+  .t-title-2 { font-weight: 600; font-size: 20px; line-height: 25px; }
+  .t-headline { font-weight: 600; font-size: 17px; line-height: 22px; }
+  .t-body { font-weight: 400; font-size: 17px; line-height: 24px; }
+  .t-subhead { font-weight: 400; font-size: 15px; line-height: 20px; }
+  .t-subhead-strong { font-weight: 600; font-size: 15px; line-height: 20px; }
+  .t-footnote { font-weight: 400; font-size: 13px; line-height: 18px; }
+  .t-footnote-strong { font-weight: 600; font-size: 13px; line-height: 18px; }
   .t-caption { font-weight: 500; font-size: 12px; line-height: 16px; }
-  .t-num-m { font-weight: 600; font-size: 22px; line-height: 28px; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
-  .t-num-xl { font-weight: 700; font-size: 48px; line-height: 52px; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
-  /* Website type (Figma Web/*): scales down on small screens */
-  .t-web-display { font-weight: 700; font-size: clamp(44px, 6vw, 72px); line-height: 1.055; letter-spacing: -2px; }
-  .t-web-h2 { font-weight: 700; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -1px; }
-  .t-web-h3 { font-weight: 600; font-size: 22px; line-height: 28px; letter-spacing: -0.3px; }
-  .t-web-body { font-weight: 400; font-size: 18px; line-height: 28px; letter-spacing: -0.2px; }
-  .t-web-display { font-weight: 700; font-size: 44px; line-height: 48px; letter-spacing: -2px; }
-  .t-web-h2 { font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -1px; }
-  .t-web-h3 { font-weight: 600; font-size: 22px; line-height: 28px; letter-spacing: -0.3px; }
-  .t-web-body { font-weight: 400; font-size: 18px; line-height: 28px; letter-spacing: -0.2px; }
+  .t-num-m { font-weight: 600; font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; }
+  .t-num-xl { font-weight: 700; font-size: 48px; line-height: 52px; font-variant-numeric: tabular-nums; }
+  .t-web-display { font-weight: 700; font-size: 44px; line-height: 50px; }
+  .t-web-h2 { font-weight: 700; font-size: 28px; line-height: 34px; }
+  .t-web-h3 { font-weight: 600; font-size: 22px; line-height: 28px; }
+  .t-web-body { font-weight: 400; font-size: 18px; line-height: 28px; }
   @media (min-width: 768px) {
-    .t-web-display { font-size: 72px; line-height: 76px; }
+    .t-web-display { font-size: 64px; line-height: 70px; }
     .t-web-h2 { font-size: 40px; line-height: 46px; }
   }
 }
+
+/* Motion: one curve, opacity and press feedback only. */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 200ms var(--ease) both; }
+.press { transition: transform 150ms var(--ease), background-color 150ms var(--ease); }
+.press:active { transform: scale(0.98); }
 
 /* ---------- Device frames ---------- */
 .phone-stage, .ipad-stage {
@@ -91,7 +95,7 @@
   position: absolute; left: 12px; top: 12px; width: 402px; height: 874px; border-radius: 55px;
   overflow: hidden; background: var(--bg-canvas); --home-indicator: 34px; --status-h: 54px; isolation: isolate;
 }
-.phone-scroll { height: 100%; overflow-y: auto; padding-top: var(--status-h); padding-bottom: calc(96px + var(--home-indicator)); scrollbar-width: none; }
+.phone-scroll { height: 100%; overflow-y: auto; overscroll-behavior: none; padding-top: var(--status-h); padding-bottom: calc(74px + var(--home-indicator)); scrollbar-width: none; }
 .phone-scroll::-webkit-scrollbar { display: none; }
 .phone-scroll[data-bare] { padding-bottom: 0; }
 /* Full-bleed heroes run under the status bar */
@@ -138,9 +142,5 @@ h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible { outline: none
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 
-/* Watch: success check pops in once (skipped under reduced motion by the global rule). */
-@keyframes watch-pop {
-  from { transform: scale(0.6); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-.watch-pop { animation: watch-pop 250ms ease-out both; transform-origin: center; }
+/* Watch: success check fades in once. */
+.watch-pop { animation: fade-in 200ms var(--ease) both; }

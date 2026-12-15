@@ -29,9 +29,9 @@ const week = (...s: number[]) => ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri
 
 export const squad: SquadAthlete[] = [
   {
-    id: "rathore", name: "A. Rathore", initials: "AR", event: "Men's 100m final · Lane 6", slot: "100m final · 19:30",
+    id: "rathore", name: "A. Rathore", initials: "AR", event: "Men's 100m final, Lane 6", slot: "100m final, 19:30",
     status: "Checked in", tone: "success", ready: 82, photo: "athleticsBlocks",
-    result: { place: 3, mark: "9.88", note: "Bronze · national record · wind +0.6" },
+    result: { place: 3, mark: "9.88", note: "Bronze, national record, wind +0.6" },
     week: rathoreWeek,
     splits: {
       title: "Splits", best: "Season best",
@@ -46,23 +46,23 @@ export const squad: SquadAthlete[] = [
     note: "Strong drive phase. Work on top-end speed from 80 m.",
   },
   {
-    id: "kaur", name: "N. Kaur", initials: "NK", event: "Women's 400m hurdles semi-final · Lane 4", slot: "400mH semi · 20:10",
+    id: "kaur", name: "N. Kaur", initials: "NK", event: "Women's 400m hurdles semi-final, Lane 4", slot: "400mH semi, 20:10",
     status: "On bus A14", tone: "default", ready: 76, photo: "athleticsRunner",
-    next: { when: "20:10", note: "Semi-final 2 · lane 4 · top two and two fastest go through" },
+    next: { when: "20:10", note: "Semi-final 2, lane 4, top two and two fastest go through" },
     week: week(78, 75, 77, 74, 79, 77, 76),
     note: "",
   },
   {
-    id: "singh", name: "V. Singh", initials: "VS", event: "Men's javelin final", slot: "Javelin final · 20:45",
+    id: "singh", name: "V. Singh", initials: "VS", event: "Men's javelin final", slot: "Javelin final, 20:45",
     status: "Warm-up", tone: "default", ready: 81, photo: "athleticsTrack",
-    next: { when: "20:45", note: "Final · throws 7th of 12 · qualified with 84.10 m" },
+    next: { when: "20:45", note: "Final, throws 7th of 12, qualified with 84.10 m" },
     week: week(76, 79, 80, 78, 82, 80, 81),
     note: "",
   },
   {
-    id: "menon", name: "P. Menon", initials: "PM", event: "Women's marathon", slot: "Marathon · 09:00",
+    id: "menon", name: "P. Menon", initials: "PM", event: "Women's marathon", slot: "Marathon, 09:00",
     status: "Finished 14th", tone: "muted", ready: null, photo: "athleticsRunner",
-    result: { place: 14, mark: "2:26:41", note: "14th of 82 · season best · 27 °C at the finish" },
+    result: { place: 14, mark: "2:26:41", note: "14th of 82, season best, 27 °C at the finish" },
     week: week(80, 82, 79, 81, 83, 80, 78),
     splits: {
       title: "Splits", best: "Plan",
@@ -76,9 +76,9 @@ export const squad: SquadAthlete[] = [
     note: "Paced well to halfway. Heat cost a minute after 30 km; review fuelling plan.",
   },
   {
-    id: "das", name: "S. Das", initials: "SD", event: "Men's 4×400m relay heat", slot: "4×400m heat · Sat",
+    id: "das", name: "S. Das", initials: "SD", event: "Men's 4×400m relay heat", slot: "4×400m heat, Sat",
     status: "Rest day", tone: "muted", ready: 77, photo: "athleticsTrack",
-    next: { when: "Sat 10:40", note: "Heat 1 · second leg" },
+    next: { when: "Sat 10:40", note: "Heat 1, second leg" },
     week: week(79, 76, 78, 75, 77, 78, 77),
     note: "",
   },
@@ -91,6 +91,6 @@ export const squadStats = [
   { value: "1", label: "Medal so far" },
 ];
 
-export const nextRace = { athleteId: "rathore", title: "Men's 100m final", sub: "A. Rathore · Lane 6", start: "19:30", seasonBest: "10.02", readiness: 82 };
+export const nextRace = { athleteId: "rathore", title: "Men's 100m final", sub: "A. Rathore, Lane 6", start: "19:30", seasonBest: "10.02", readiness: 82 };
 
 export const findAthlete = (id: string) => squad.find((a) => a.id === id);

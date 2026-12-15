@@ -1,20 +1,15 @@
 "use client";
-// 03 Schedule (Figma 27:705)
+// Schedule: pick a day, pick a filter, one list in time order.
 import { useState } from "react";
-import { DateStrip, EventRow, GroupedList, IconButton, Screen, Section, SegmentedControl } from "@/components/ui";
+import { DateStrip, EventRow, GroupedList, IconButton, Screen, SegmentedControl } from "@/components/ui";
 import { eventPhoto } from "@/data/photos";
 import { events, scheduleDays, TODAY, type GamesEvent } from "@/data/events";
 
 type Filter = "all" | "following" | "mine";
-const parts = [
-  { title: "Morning", test: (t: string) => t < "12:00" },
-  { title: "Afternoon", test: (t: string) => t >= "12:00" && t < "18:00" },
-  { title: "Evening", test: (t: string) => t >= "18:00" },
-];
 
 function subtitle(e: GamesEvent) {
-  if (e.ticket) return `${e.venueShort ?? e.venue} · You have a ticket`;
-  return e.note ? `${e.venue} · ${e.note}` : e.venue;
+  if (e.ticket) return "You have a ticket";
+  return e.venueShort ?? e.venue;
 }
 
 export default function Schedule() {
@@ -26,7 +21,7 @@ export default function Schedule() {
     .sort((a, b) => a.start.localeCompare(b.start));
 
   return (
-    <Screen gap={20}>
+    <Screen gap={16}>
       <header className="flex items-center justify-between">
         <h1 className="t-display-l">Schedule</h1>
         <IconButton icon="search" label="Search the schedule" />
@@ -36,24 +31,17 @@ export default function Schedule() {
         label="Filter events"
         value={filter}
         onChange={setFilter}
-        options={[{ value: "all", label: "All events" }, { value: "following", label: "Following" }, { value: "mine", label: "My tickets" }]}
+        options={[{ value: "all", label: "All" }, { value: "following", label: "Following" }, { value: "mine", label: "My tickets" }]}
       />
-      {parts.map((p) => {
-        const rows = list.filter((e) => p.test(e.start));
-        if (!rows.length) return null;
-        return (
-          <Section key={p.title} title={p.title}>
-            <GroupedList>
-              {rows.map((e) => (
-                <EventRow key={e.id} photo={eventPhoto(e)} sport={e.sport} title={e.title} subtitle={subtitle(e)} trailing={e.start} href={`/app/events/${e.id}`} />
-              ))}
-            </GroupedList>
-          </Section>
-        );
-      })}
-      {!list.length && (
-        <p className="t-subhead rounded-[20px] bg-surface px-4 py-6 text-center text-ink-2">
-          {filter === "mine" ? "No tickets on this day." : "Nothing you follow on this day."}
+      {list.length ? (
+        <GroupedList key={`${day}-${filter}`} className="fade-in">
+          {list.map((e) => (
+            <EventRow key={e.id} photo={eventPhoto(e)} sport={e.sport} title={e.title} subtitle={subtitle(e)} trailing={e.start} href={`/app/events/${e.id}`} />
+          ))}
+        </GroupedList>
+      ) : (
+        <p className="t-body fade-in rounded-[24px] bg-surface px-5 py-8 text-center text-ink-2">
+          {filter === "mine" ? "No tickets on this day" : "Nothing you follow on this day"}
         </p>
       )}
     </Screen>

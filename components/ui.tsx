@@ -1,5 +1,6 @@
 "use client";
-// Shared components built from Figma "02 — Components" (page 2:3).
+// Delhi 2032 components, v2. Flat white cards on a grey canvas, no borders or dividers,
+// rounded-rectangle buttons, solid colours, opacity-only motion.
 import Link from "next/link";
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { Icon } from "./icons";
@@ -7,18 +8,18 @@ import { Pictogram, type Sport } from "./pictograms";
 import { Photo } from "./photo";
 import type { PhotoDef } from "@/data/photos";
 
-const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
+export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
-/* Button (4:98) — height 52, pill. Brand (saffron) is the primary action per the brief. */
+/* Button: 56 high, radius 16, full words. Saffron is the main action. */
 type ButtonKind = "brand" | "primary" | "secondary" | "inverse";
 const buttonKinds: Record<ButtonKind, string> = {
   brand: "bg-brand text-[var(--text-on-brand)]",
-  primary: "bg-live text-white",
+  primary: "bg-inverse text-white",
   secondary: "bg-sunken text-ink",
   inverse: "bg-inverse text-white",
 };
 const buttonBase =
-  "t-headline inline-flex h-[52px] items-center justify-center gap-2 rounded-full px-[22px] whitespace-nowrap transition-[opacity,transform] duration-150 ease-out active:scale-[0.98] disabled:opacity-50";
+  "press t-headline inline-flex h-14 items-center justify-center gap-2 rounded-[16px] px-6 whitespace-nowrap disabled:cursor-not-allowed disabled:bg-sunken disabled:text-ink-2";
 
 export function Button({ kind = "brand", className, ...rest }: { kind?: ButtonKind } & ComponentProps<"button">) {
   return <button type="button" className={cx(buttonBase, buttonKinds[kind], className)} {...rest} />;
@@ -27,7 +28,7 @@ export function ButtonLink({ kind = "brand", className, ...rest }: { kind?: Butt
   return <Link className={cx(buttonBase, buttonKinds[kind], className)} {...rest} />;
 }
 
-/* Sport tile (4:142) — pictogram on sport colour, radius 25% of size, glyph inset 9.09%. */
+/* Sport tile: the only place sport colour appears. */
 export const sportColor: Record<Sport, string> = {
   athletics: "var(--sport-athletics)",
   swimming: "var(--sport-swimming)",
@@ -41,71 +42,63 @@ export function SportTile({ sport, size = 44, className }: { sport: Sport; size?
       className={cx("relative inline-flex shrink-0 items-center justify-center", className)}
       style={{ width: size, height: size, borderRadius: size * 0.25, background: sportColor[sport], color: "var(--accent-brand)" }}
     >
-      {/* pictogram frame = 81.82% of tile; longest art edge = 87.5% of frame → 71.6% of tile, aspect preserved */}
       <Pictogram sport={sport} style={{ width: size * 0.716, height: size * 0.716 }} />
     </span>
   );
 }
 
-/* Grouped list — white container, radius 20, hairline separators inset past the tile. */
-export function GroupedList({ children, className, as: As = "ul" }: { children: ReactNode; className?: string; as?: "ul" | "div" }) {
-  return (
-    <As className={cx("overflow-hidden rounded-[20px] bg-surface [&>*+*]:border-t [&>*+*]:border-subtle", className)}>{children}</As>
-  );
+/* Card: white, radius 24, no border, no shadow. */
+export function Card({ children, className, as: As = "div" }: { children: ReactNode; className?: string; as?: "div" | "section" | "article" }) {
+  return <As className={cx("overflow-hidden rounded-[24px] bg-surface", className)}>{children}</As>;
 }
 
-/* Event row (16:1186) — tile 40 (radius 10), title Subhead strong, one line footnote, trailing value. */
+/* Grouped list: one white card, rows separated by space rather than lines. */
+export function GroupedList({ children, className, as: As = "ul" }: { children: ReactNode; className?: string; as?: "ul" | "div" }) {
+  return <As className={cx("flex flex-col overflow-hidden rounded-[24px] bg-surface py-2", className)}>{children}</As>;
+}
+
+/* Event row: photo, title, one line of detail, trailing value. */
 export function EventRow({
   sport, title, subtitle, trailing, href, dimmed, live, photo,
 }: { sport: Sport; title: string; subtitle?: string; trailing?: ReactNode; href?: string; dimmed?: boolean; live?: boolean; photo?: PhotoDef }) {
   const inner = (
     <>
-      {photo ? (
-        // Photo thumbnail; the sport tile rides on its corner so sport colour still only appears on the tile.
-        <span className="relative size-10 shrink-0">
-          <Photo photo={photo} sizes="40px" decorative className="size-10 rounded-[10px]" />
-          <span className="absolute -right-1 -bottom-1 flex rounded-[6px] ring-2 ring-white">
-            <SportTile sport={sport} size={20} />
-          </span>
-        </span>
-      ) : (
-        <SportTile sport={sport} size={40} />
-      )}
-      <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
-        <span className="t-subhead-strong truncate">{title}</span>
-        {subtitle && <span className="t-footnote truncate text-ink-2">{subtitle}</span>}
+      {photo ? <Photo photo={photo} sizes="56px" decorative className="size-14 shrink-0 rounded-[14px]" /> : <SportTile sport={sport} size={56} />}
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className={cx("t-headline line-clamp-2", dimmed && "text-ink-2")}>{title}</span>
+        {subtitle && <span className="t-subhead truncate text-ink-2">{subtitle}</span>}
+        {live && <LivePill />}
       </span>
-      {live && <LivePill />}
-      {trailing != null && <span className="t-subhead-strong shrink-0 tabular-nums">{trailing}</span>}
+      {trailing != null && <span className="t-headline shrink-0 tabular-nums">{trailing}</span>}
     </>
   );
-  const cls = cx("flex min-h-16 items-center gap-3 bg-surface px-4 py-3", dimmed && "opacity-50");
+  const cls = "flex min-h-[72px] items-center gap-3.5 px-4 py-2";
   return (
     <li className="list-none">
-      {href ? <Link href={href} className={cx(cls, "transition-colors duration-150 hover:bg-[#faf9f7]")}>{inner}</Link> : <div className={cls}>{inner}</div>}
+      {href ? <Link href={href} className={cx(cls, "press active:bg-canvas")}>{inner}</Link> : <div className={cls}>{inner}</div>}
     </li>
   );
 }
 
-/* Live pill (4:82) */
+/* Live: a red dot and the word, no container. */
 export function LivePill({ label = "Live" }: { label?: string }) {
   return (
-    <span className="inline-flex shrink-0 items-center gap-[5px] rounded-full bg-live py-1 pr-[9px] pl-2 text-[11px] leading-[13px] font-semibold tracking-[0.6px] text-white uppercase">
-      <span className="size-1.5 rounded-full bg-white" aria-hidden="true" />
+    <span className="t-footnote-strong inline-flex shrink-0 items-center gap-1.5 text-live-ink">
+      <span className="size-2 rounded-full bg-live" aria-hidden="true" />
       {label}
     </span>
   );
 }
 
-/* Chip (4:89) */
+/* Filter button: rounded rectangle, filled when selected. */
 export function Chip({ selected, className, ...rest }: { selected?: boolean } & ComponentProps<"button">) {
   return (
     <button
       type="button"
       aria-pressed={selected}
       className={cx(
-        "t-subhead-strong inline-flex min-h-9 items-center rounded-full px-[14px] py-2 transition-colors duration-150",
-        selected ? "bg-inverse text-white" : "border border-subtle bg-surface text-ink",
+        "press t-subhead-strong inline-flex min-h-11 items-center rounded-[12px] px-4",
+        selected ? "bg-inverse text-white" : "bg-surface text-ink",
         className,
       )}
       {...rest}
@@ -113,12 +106,12 @@ export function Chip({ selected, className, ...rest }: { selected?: boolean } & 
   );
 }
 
-/* Segmented control — radius 12, segments radius 9, on --bg-sunken. */
+/* Segmented control: white segment on a grey track. */
 export function SegmentedControl<T extends string>({
   options, value, onChange, label,
 }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex rounded-[12px] bg-sunken p-[3px]">
+    <div role="radiogroup" aria-label={label} className="flex rounded-[14px] bg-sunken p-1">
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -129,8 +122,8 @@ export function SegmentedControl<T extends string>({
             aria-checked={on}
             onClick={() => onChange(o.value)}
             className={cx(
-              "t-footnote min-h-[34px] flex-1 rounded-[9px] px-2 py-2 transition-[background,box-shadow] duration-200 ease-out",
-              on ? "bg-surface font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.08)]" : "text-ink",
+              "t-subhead-strong min-h-10 flex-1 rounded-[10px] px-2 transition-colors duration-150 ease-[var(--ease)]",
+              on ? "bg-surface text-ink" : "text-ink-2",
             )}
           >
             {o.label}
@@ -141,11 +134,11 @@ export function SegmentedControl<T extends string>({
   );
 }
 
-/* Toggle — iOS switch, green when on. */
+/* Toggle: iOS switch, green when on. */
 export function Toggle({
   checked, onChange, label, size = "md",
 }: { checked: boolean; onChange: (v: boolean) => void; label: string; size?: "md" | "sm" }) {
-  const sm = size === "sm"; // 46×28 in the Wayfinding chip, 51×31 elsewhere
+  const sm = size === "sm";
   return (
     <button
       type="button"
@@ -154,14 +147,14 @@ export function Toggle({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cx(
-        "relative inline-flex shrink-0 items-center rounded-full p-[2px] transition-colors duration-200 ease-out",
+        "relative inline-flex shrink-0 items-center rounded-full p-[2px] transition-colors duration-200 ease-[var(--ease)]",
         sm ? "h-7 w-[46px]" : "h-[31px] w-[51px]",
-        checked ? "bg-success" : "bg-[#e2dfd8]",
+        checked ? "bg-success" : "bg-[#d1d1d6]",
       )}
     >
       <span
         className={cx(
-          "rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.15)] transition-transform duration-200 ease-out",
+          "rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.12)] transition-transform duration-200 ease-[var(--ease)]",
           sm ? "size-6" : "size-[27px]",
           checked && (sm ? "translate-x-[18px]" : "translate-x-5"),
         )}
@@ -170,7 +163,7 @@ export function Toggle({
   );
 }
 
-/* Date chip (6:256) + date strip */
+/* Day picker: the selected day is filled. */
 export function DateStrip({
   days, value, onChange,
 }: { days: { id: string; day: string; date: string }[]; value: string; onChange: (id: string) => void }) {
@@ -184,10 +177,11 @@ export function DateStrip({
             type="button"
             role="radio"
             aria-checked={on}
+            aria-label={`${d.day} ${d.date}`}
             onClick={() => onChange(d.id)}
             className={cx(
-              "flex h-[62px] w-[54px] flex-col items-center justify-center gap-[2px] rounded-[16px] transition-colors duration-200",
-              on ? "bg-inverse text-white" : "text-ink",
+              "flex h-16 flex-1 flex-col items-center justify-center gap-0.5 rounded-[16px] transition-colors duration-150 ease-[var(--ease)]",
+              on ? "bg-inverse text-white" : "bg-surface text-ink",
             )}
           >
             <span className={cx("t-footnote", !on && "text-ink-2")}>{d.day}</span>
@@ -199,25 +193,20 @@ export function DateStrip({
   );
 }
 
-/* Bottom sheet — white, top radius 24, soft shadow, grabber. */
+/* Bottom sheet: white, top radius 28. */
 export function Sheet({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <section className={cx("rounded-t-[24px] bg-surface px-4 pt-2 pb-6 shadow-[0_-8px_24px_rgba(26,20,13,0.10)]", className)}>
-      <div className="mx-auto mb-3 h-[5px] w-9 rounded-full bg-subtle" aria-hidden="true" />
-      {children}
-    </section>
-  );
+  return <section className={cx("rounded-t-[28px] bg-surface px-5 pt-6 pb-6", className)}>{children}</section>;
 }
 
-/* Navigation row (title + chevron) used in grouped settings lists. */
+/* Navigation row (title + chevron). */
 export function NavRow({ href, icon, title, value }: { href: string; icon?: ReactNode; title: string; value?: string }) {
   return (
     <li className="list-none">
-      <Link href={href} className="flex min-h-[52px] items-center gap-3 px-4 py-3">
+      <Link href={href} className="press flex min-h-[52px] items-center gap-3.5 px-4 active:bg-canvas">
         {icon}
         <span className="t-body flex-1">{title}</span>
         {value && <span className="t-body text-ink-2">{value}</span>}
-        <Icon name="chevron" size={20} className="text-ink-3" />
+        <Icon name="chevron" size={18} className="text-ink-2" />
       </Link>
     </li>
   );
@@ -226,28 +215,28 @@ export function NavRow({ href, icon, title, value }: { href: string; icon?: Reac
 /* Large-title screen header. */
 export function LargeTitle({ children, trailing }: { children: ReactNode; trailing?: ReactNode }) {
   return (
-    <header className="flex items-end justify-between px-4 pt-2 pb-2">
+    <header className="flex min-h-11 items-center justify-between">
       <h1 className="t-display-l">{children}</h1>
       {trailing}
     </header>
   );
 }
 
-/* Section header (Title 2) with optional "See all" link in red. */
+/* Section header with an optional "See all" link. */
 export function SectionHeader({ title, href, linkLabel = "See all" }: { title: string; href?: string; linkLabel?: string }) {
   return (
-    <div className="flex items-center justify-between px-1">
+    <div className="flex items-center justify-between">
       <h2 className="t-title-2">{title}</h2>
-      {href && <Link href={href} className="t-subhead text-live-ink">{linkLabel}</Link>}
+      {href && <Link href={href} className="t-subhead-strong flex min-h-11 items-center text-ink-2">{linkLabel}</Link>}
     </div>
   );
 }
 
-/* Round icon button — 40px white circle, 20px icon (back, share, search); 44px hit area. */
+/* Round icon button: 44 circle. */
 export function IconButton({
-  icon, label, href, onClick, size = 40, tone = "surface",
+  icon, label, href, onClick, size = 44, tone = "surface",
 }: { icon: Parameters<typeof Icon>[0]["name"]; label: string; href?: string; onClick?: () => void; size?: number; tone?: "surface" | "sunken" }) {
-  const cls = "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-150 active:scale-95";
+  const cls = "press inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full";
   const inner = (
     <span className={cx("flex items-center justify-center rounded-full text-ink", tone === "sunken" ? "bg-sunken" : "bg-surface")} style={{ width: size, height: size }}>
       <Icon name={icon} size={20} />
@@ -260,24 +249,24 @@ export function IconButton({
   );
 }
 
-/* Screen body — 16px side margins, 8px top, sections 24px apart. */
+/* Screen body: 16 side margins, sections 24 apart, fades in once. */
 export function Screen({ children, gap = 24, className }: { children: ReactNode; gap?: number; className?: string }) {
-  return <div className={cx("flex flex-col px-4 pt-2", className)} style={{ gap }}>{children}</div>;
+  return <div className={cx("fade-in flex flex-col px-4 pt-2", className)} style={{ gap }}>{children}</div>;
 }
 export function Section({ title, href, linkLabel, children }: { title: string; href?: string; linkLabel?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-2.5">
+    <section className="flex flex-col gap-2">
       <SectionHeader title={title} href={href} linkLabel={linkLabel} />
       {children}
     </section>
   );
 }
 
-/* Toast — appears just above the tab bar. */
+/* Toast: just above the tab bar. */
 export function Toast({ message }: { message: string | null }) {
   return (
-    <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-[calc(96px+var(--home-indicator,0px))] z-30 flex justify-center">
-      {message && <span className="t-subhead-strong rounded-full bg-inverse px-4 py-2.5 text-white shadow-[0_8px_24px_rgba(26,20,13,0.18)]">{message}</span>}
+    <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-[calc(80px+var(--home-indicator,0px))] z-30 flex justify-center">
+      {message && <span className="fade-in t-subhead-strong rounded-[14px] bg-inverse px-4 py-3 text-white">{message}</span>}
     </div>
   );
 }

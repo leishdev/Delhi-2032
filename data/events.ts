@@ -50,7 +50,7 @@ export const events: GamesEvent[] = [
   },
   {
     id: "womens-200m-free-semi", sport: "swimming", title: "Women's 200m freestyle", date: "2032-07-30", start: "17:10", venue: "SPM Aquatics Centre",
-    note: "Semi-final 2 · Lane 4", live: { score: "1:56.20", period: "Semi-final 2 · Lane 4" },
+    note: "Semi-final 2, Lane 4", live: { score: "1:56.20", period: "Semi-final 2, Lane 4" },
   },
   { id: "womens-400mh-semi", sport: "athletics", title: "Women's 400m hurdles", date: "2032-07-30", start: "20:10", end: "20:30", venue: "Jawaharlal Nehru Stadium", venueShort: "JLN Stadium", note: "Semi-final 1" },
 

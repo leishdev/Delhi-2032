@@ -8,7 +8,7 @@ export default function Profile() {
   return (
     <ProfileScreen
       name={FAN_NAME}
-      subtitle="Spectator · 3 tickets"
+      subtitle="Spectator, 3 tickets"
       initials="A"
       avatarClass="bg-brand text-[var(--text-on-brand)]"
       prefs={[

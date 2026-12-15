@@ -36,7 +36,7 @@ export const dayTimeline = [
 export const daySchedule = [
   { time: "13:00", title: "Lunch", place: "Village dining hall", done: true },
   { time: "15:00", title: "Physio", place: "Team India medical centre" },
-  { time: "16:15", title: "Bus to JLN Stadium", place: "Stop B4 · 25 min ride" },
+  { time: "16:15", title: "Bus to JLN Stadium", place: "Stop B4, 25 min ride" },
   { time: "18:00", title: "Warm-up", place: "Track 2, beside the stadium" },
 ];
 
@@ -53,7 +53,7 @@ export const bus = {
   departs: "16:15",
   stop: "Stop B4",
   ride: "25 min",
-  status: "On time · 6 min walk to Stop B4",
+  status: "On time, 6 min walk to Stop B4",
   remindAt: "16:05",
 };
 
@@ -82,7 +82,7 @@ export const readinessToday = {
 };
 
 export const villageServices = [
-  { icon: "food", title: "Dining hall", sub: "Open until 23:00 · 5 min walk", photo: "dining" },
+  { icon: "food", title: "Dining hall", sub: "Open until 23:00, 5 min walk", photo: "dining" },
   { icon: "heart", title: "Physio and recovery", sub: "Next free slot 21:00", photo: "physio" },
   { icon: "person", title: "Team India office", sub: "Block C, ground floor" },
   { icon: "access", title: "Quiet room", sub: "Block A, level 2" },

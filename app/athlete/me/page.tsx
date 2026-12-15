@@ -9,7 +9,7 @@ export default function AthleteProfile() {
   return (
     <ProfileScreen
       name={ATHLETE.name}
-      subtitle={`Athlete · ${ATHLETE.team}`}
+      subtitle={`Athlete, ${ATHLETE.team}`}
       initials={ATHLETE.initials}
       avatarClass="bg-[var(--sport-athletics)] text-white"
       prefs={[
