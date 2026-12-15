@@ -81,10 +81,11 @@ export function IPadFrame({ children }: { children: ReactNode }) {
 /** Apple Watch 46mm (30:207): 248×298 case, 208×248 screen at (20,25), radius 44. Bands overflow top and bottom. */
 export function WatchFrame({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <figure className="relative h-[298px] w-[248px] shrink-0 snap-center" aria-label={label}>
+    <figure className="relative h-[378px] w-[256px] shrink-0 overflow-hidden" aria-label={label}>
+      {/* The bands are cropped 40px above and below the case so watches can sit in a grid. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/devices/apple-watch-46.svg" alt="" aria-hidden="true" width={256} height={598} className="pointer-events-none absolute top-[-150px] left-0 max-w-none" />
-      <div className="absolute top-[25px] left-5 h-[248px] w-[208px] overflow-hidden rounded-[44px] bg-black font-rounded text-white">{children}</div>
+      <img src="/devices/apple-watch-46.svg" alt="" aria-hidden="true" width={256} height={598} className="pointer-events-none absolute top-[-110px] left-0 max-w-none" />
+      <div className="absolute top-[65px] left-5 h-[248px] w-[208px] overflow-hidden rounded-[44px] bg-black font-rounded text-white">{children}</div>
     </figure>
   );
 }

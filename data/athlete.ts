@@ -49,7 +49,7 @@ export const checklist = [
 
 export const bus = {
   name: "Athlete bus A12",
-  route: "Village → JLN Stadium",
+  route: "Village to JLN Stadium",
   departs: "16:15",
   stop: "Stop B4",
   ride: "25 min",
