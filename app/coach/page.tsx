@@ -8,7 +8,7 @@ import { nextRace, squad, squadStats, type Tone } from "@/data/coach";
 
 export const metadata = { title: "Squad" };
 
-const toneClass: Record<Tone, string> = { success: "text-success", default: "text-ink", muted: "text-ink-2" };
+const toneClass: Record<Tone, string> = { success: "text-success-ink", default: "text-ink", muted: "text-ink-2" };
 
 export default function Squad() {
   return (

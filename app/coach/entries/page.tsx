@@ -25,7 +25,7 @@ export default function Entries() {
               <tr key={a.id} className={i < squad.length - 1 ? "border-b border-subtle" : ""}>
                 <th scope="row" className="t-subhead-strong px-5 py-3.5">{a.name}</th>
                 <td className="t-subhead py-3.5">{a.event}</td>
-                <td className="t-subhead-strong py-3.5 pr-5 text-right text-success">Confirmed</td>
+                <td className="t-subhead-strong py-3.5 pr-5 text-right text-success-ink">Confirmed</td>
               </tr>
             ))}
           </tbody>

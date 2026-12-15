@@ -40,7 +40,7 @@ export function CoachShell({ children }: { children: ReactNode }) {
                 <Link
                   href={n.href}
                   aria-current={on ? "page" : undefined}
-                  className={`flex min-h-11 items-center gap-3 rounded-[12px] px-3 py-2.5 whitespace-nowrap narrow:gap-2 transition-colors duration-200 ease-out ${on ? "t-subhead-strong bg-sunken text-live" : "t-subhead hover:bg-canvas"}`}
+                  className={`flex min-h-11 items-center gap-3 rounded-[12px] px-3 py-2.5 whitespace-nowrap narrow:gap-2 transition-colors duration-200 ease-out ${on ? "t-subhead-strong bg-sunken text-live-ink" : "t-subhead hover:bg-canvas"}`}
                 >
                   <Icon name={n.icon} size={20} />
                   {n.label}

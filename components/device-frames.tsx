@@ -50,7 +50,7 @@ export function PhoneFrame({ children, overlay, bare }: { children: ReactNode; o
         <div className="phone-device">
           <div className="phone-screen">
             <StatusBar />
-            <div className="phone-scroll" id="screen-scroll" data-bare={bare || undefined}>{children}</div>
+            <main className="phone-scroll" id="screen-scroll" data-bare={bare || undefined}>{children}</main>
             {overlay}
             <HomeIndicator />
           </div>

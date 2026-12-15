@@ -9,8 +9,8 @@
   --bg-inverse: #222e1d;
   --border-subtle: #e2dfd8;
   --text-primary: #1a1712;
-  --text-secondary: #76726a;
-  --text-tertiary: #968e80;
+  --text-secondary: #6b675f; /* Figma text/secondary; 5.1:1 on canvas */
+  --text-tertiary: #7a7468; /* 4.6:1 on white */
   --text-on-color: #ffffff;
   --text-on-brand: #1a1712;
   --accent-brand: #f9af1c;
@@ -44,6 +44,9 @@
   --color-brand: var(--accent-brand);
   --color-live: var(--accent-primary);
   --color-success: var(--accent-success);
+  /* Text-only shades of red and green: the brand fills fail 4.5:1 as small text on light grounds. */
+  --color-live-ink: #c8161d;
+  --color-success-ink: #007a37;
   --font-sans: var(--font-system);
   --font-rounded: var(--font-rounded);
 }
@@ -132,7 +135,7 @@ body {
 h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 
 /* Watch: success check pops in once (skipped under reduced motion by the global rule). */

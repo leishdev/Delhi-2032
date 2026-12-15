@@ -50,7 +50,7 @@ export default function Home() {
       <section id="sports" aria-labelledby="sports-h" className={`${pad} flex scroll-mt-24 flex-col gap-8 pt-10 pb-20`}>
         <div className="flex items-end justify-between gap-4">
           <h2 id="sports-h" className="t-web-h2">Find your sport</h2>
-          <Link href="/schedule" className="t-headline inline-flex min-h-11 items-center text-live hover:underline">All 32 sports</Link>
+          <Link href="/schedule" className="t-headline inline-flex min-h-11 items-center text-live-ink hover:underline">All 32 sports</Link>
         </div>
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-5">
           {sportCards.map(({ sport, from }) => (

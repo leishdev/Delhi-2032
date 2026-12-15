@@ -37,7 +37,7 @@ export function TabBar({ tabs, label }: { tabs: Tab[]; label: string }) {
             href={t.href}
             aria-current={on ? "page" : undefined}
             className={`flex h-[52px] w-[68px] flex-col items-center justify-center gap-[2px] rounded-full text-[12px] leading-4 transition-colors duration-200 ease-out ${
-              on ? "bg-sunken font-semibold text-live" : "font-medium text-ink"
+              on ? "bg-sunken font-semibold text-live-ink" : "font-medium text-ink"
             }`}
           >
             <Icon name={t.icon} />

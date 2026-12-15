@@ -173,7 +173,7 @@ function Field({ label, error, ...rest }: { label: string; error?: string } & Co
         className={`t-body w-full rounded-[12px] border bg-canvas px-4 py-3.5 ${error ? "border-live" : "border-subtle"}`}
         {...rest}
       />
-      {error && <p id={`${id}-e`} className="t-footnote text-live">{error}</p>}
+      {error && <p id={`${id}-e`} className="t-footnote text-live-ink">{error}</p>}
     </div>
   );
 }

@@ -101,7 +101,7 @@ export default async function AthleteLiveView({ params }: { params: Promise<{ id
                   <th scope="row" className="t-subhead-strong py-3 text-left">{s.label}</th>
                   <td className="t-subhead-strong py-3 text-right tabular-nums">{s.time}</td>
                   <td className="py-3 text-right text-ink-2 tabular-nums">{s.best}</td>
-                  <td className={`t-subhead-strong py-3 text-right tabular-nums ${s.diff.startsWith("−") ? "text-success" : "text-ink-2"}`}>{s.diff}</td>
+                  <td className={`t-subhead-strong py-3 text-right tabular-nums ${s.diff.startsWith("−") ? "text-success-ink" : "text-ink-2"}`}>{s.diff}</td>
                 </tr>
               ))}
             </tbody>

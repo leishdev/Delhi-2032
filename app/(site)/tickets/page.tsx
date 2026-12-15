@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { EventList } from "@/components/site/event-list";
+import { EventList, EventListStatic } from "@/components/site/event-list";
 
 export const metadata: Metadata = { title: "Tickets", description: "Tickets for Delhi 2032 from ₹500, with free metro travel on the day." };
 
@@ -11,7 +11,7 @@ export default function Tickets() {
         <p className="t-headline text-ink-2">Free metro travel on the day with every ticket</p>
         <h1 className="t-web-display">Tickets</h1>
       </header>
-      <Suspense>
+      <Suspense fallback={<EventListStatic mode="tickets" />}>
         <EventList mode="tickets" />
       </Suspense>
     </div>

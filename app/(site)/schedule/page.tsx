@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { EventList } from "@/components/site/event-list";
+import { EventList, EventListStatic } from "@/components/site/event-list";
 
 export const metadata: Metadata = { title: "Schedule", description: "Every session at Delhi 2032, by sport and day." };
 
@@ -11,7 +11,7 @@ export default function Schedule() {
         <p className="t-headline text-ink-2">27 July – 1 August in this prototype</p>
         <h1 className="t-web-display">Schedule</h1>
       </header>
-      <Suspense>
+      <Suspense fallback={<EventListStatic mode="schedule" />}>
         <EventList mode="schedule" />
       </Suspense>
     </div>

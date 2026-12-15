@@ -33,7 +33,7 @@ export function LiveResults() {
       </header>
       <Photo photo={photos.athleticsAerial} sizes="(max-width: 500px) 100vw, 370px" priority className="h-[132px] shrink-0 rounded-[20px]" />
       <div
-        className={`flex items-center gap-3.5 rounded-[20px] bg-brand px-4 py-3.5 text-[var(--text-on-brand)] transition-opacity duration-300 ${shown >= 3 ? "opacity-100" : "opacity-0"}`}
+        className={`flex items-center gap-3.5 rounded-[20px] bg-brand px-4 py-3.5 text-[var(--text-on-brand)] transition-opacity duration-250 ease-out ${shown >= 3 ? "opacity-100" : "opacity-0"}`}
         aria-hidden={shown < 3}
       >
         <div className="flex-1">

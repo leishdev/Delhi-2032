@@ -48,17 +48,17 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           <p className="t-web-body text-ink-2">{tagline(e)}</p>
         </div>
       </div>
-      <dl className="flex flex-col overflow-hidden rounded-[24px] bg-surface">
+      <ul className="flex flex-col overflow-hidden rounded-[24px] bg-surface" aria-label="Event details">
         {rows.map((r, i) => (
-          <div key={r.label} className={`flex items-center gap-5 px-5 py-5 md:px-7 ${i < rows.length - 1 ? "border-b border-subtle" : ""}`}>
+          <li key={r.label} className={`flex items-center gap-5 px-5 py-5 md:px-7 ${i < rows.length - 1 ? "border-b border-subtle" : ""}`}>
             <Icon name={r.icon} size={24} className="shrink-0" />
             <div className="flex min-w-0 flex-col gap-[2px]">
-              <dt className="t-subhead text-ink-2">{r.label}</dt>
-              <dd className="t-headline">{r.value}</dd>
+              <p className="t-subhead text-ink-2">{r.label}</p>
+              <p className="t-headline">{r.value}</p>
             </div>
-          </div>
+          </li>
         ))}
-      </dl>
+      </ul>
     </>
   );
 

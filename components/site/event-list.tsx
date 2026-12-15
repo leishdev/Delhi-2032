@@ -13,7 +13,10 @@ import { fromPrice, rupees, sportNames, webEvents } from "@/data/web";
 
 const chip = "t-subhead-strong inline-flex min-h-11 items-center rounded-full px-4 transition-colors duration-150 ease-out";
 
-export function EventList({ mode }: { mode: "schedule" | "tickets" }) {
+type Mode = "schedule" | "tickets";
+
+/** Interactive list: reads filters from the URL. */
+export function EventList({ mode }: { mode: Mode }) {
   const params = useSearchParams();
   const router = useRouter();
   const search = useRef<HTMLInputElement>(null);
@@ -33,6 +36,18 @@ export function EventList({ mode }: { mode: "schedule" | "tickets" }) {
     router.replace(`?${p.toString()}`, { scroll: false });
   };
 
+  return <EventListView mode={mode} sport={sport} day={day} q={q} setParam={setParam} searchRef={search} onClear={() => router.replace("?", { scroll: false })} />;
+}
+
+/** First paint before the URL is read (Suspense fallback): the unfiltered list, same layout, so nothing shifts. */
+export function EventListStatic({ mode }: { mode: Mode }) {
+  return <EventListView mode={mode} sport={null} day={null} q="" />;
+}
+
+function EventListView({ mode, sport, day, q, setParam = () => {}, searchRef, onClear }: {
+  mode: Mode; sport: Sport | null; day: string | null; q: string;
+  setParam?: (k: string, v: string | null) => void; searchRef?: React.RefObject<HTMLInputElement | null>; onClear?: () => void;
+}) {
   const list = useMemo(
     () =>
       webEvents().filter(
@@ -51,7 +66,7 @@ export function EventList({ mode }: { mode: "schedule" | "tickets" }) {
         <Icon name="search" size={20} className="text-ink-2" />
         <span className="sr-only">Search events</span>
         <input
-          ref={search}
+          ref={searchRef}
           type="search"
           defaultValue={q}
           placeholder="Search events, venues or sports"
@@ -114,7 +129,7 @@ export function EventList({ mode }: { mode: "schedule" | "tickets" }) {
       {list.length === 0 && (
         <div className="flex flex-col items-start gap-3 rounded-[24px] bg-surface p-6">
           <p className="t-headline">No events match.</p>
-          <button type="button" onClick={() => router.replace("?", { scroll: false })} className={`${chip} bg-sunken`}>Clear filters</button>
+          <button type="button" onClick={onClear} className={`${chip} bg-sunken`}>Clear filters</button>
         </div>
       )}
     </div>

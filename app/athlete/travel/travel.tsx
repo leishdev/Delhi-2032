@@ -39,7 +39,7 @@ export function Travel() {
               </div>
             ))}
           </dl>
-          <p className="t-footnote-strong flex items-center gap-2 rounded-[14px] bg-sunken px-3 py-2.5 text-success">
+          <p className="t-footnote-strong flex items-center gap-2 rounded-[14px] bg-sunken px-3 py-2.5 text-success-ink">
             <Icon name="clock" size={18} />
             {bus.status}
           </p>
@@ -68,7 +68,7 @@ export function Travel() {
                   <span className="t-subhead-strong tabular-nums">{d.time}</span>
                   <span className="t-footnote text-ink-2">{d.bus} · {d.stop}</span>
                 </span>
-                <span className={`t-subhead-strong ${d.full ? "text-live" : ""}`}>{d.full ? "Full" : "Seats free"}</span>
+                <span className={`t-subhead-strong ${d.full ? "text-live-ink" : ""}`}>{d.full ? "Full" : "Seats free"}</span>
               </li>
             ))}
           </ul>

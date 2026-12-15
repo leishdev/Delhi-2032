@@ -238,7 +238,7 @@ export function SectionHeader({ title, href, linkLabel = "See all" }: { title: s
   return (
     <div className="flex items-center justify-between px-1">
       <h2 className="t-title-2">{title}</h2>
-      {href && <Link href={href} className="t-subhead text-live">{linkLabel}</Link>}
+      {href && <Link href={href} className="t-subhead text-live-ink">{linkLabel}</Link>}
     </div>
   );
 }
