@@ -66,11 +66,11 @@ export const laterDepartures = [
 /** Readiness for the last 7 days, oldest first. Today is 82 (Village card, watch, coach). */
 export const readiness = [
   { day: "Sat", score: 74 },
-  { day: "Sun", score: 78 },
-  { day: "Mon", score: 71 },
-  { day: "Tue", score: 80 },
-  { day: "Wed", score: 77 },
-  { day: "Thu", score: 79 },
+  { day: "Sun", score: 77 },
+  { day: "Mon", score: 79 },
+  { day: "Tue", score: 76 },
+  { day: "Wed", score: 80 },
+  { day: "Thu", score: 81 },
   { day: "Fri", score: 82 },
 ];
 export const readinessToday = {

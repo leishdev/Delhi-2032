@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant narrow (@media (max-width: 899px));
 
 /* Delhi 2032 tokens — confirmed against Figma variables (Primitives / Semantic) */
 :root {
@@ -105,8 +106,8 @@
 .ipad-screen { position: absolute; left: 24px; top: 24px; width: 1194px; height: 834px; border-radius: 20px; overflow: hidden; background: var(--bg-canvas); }
 .ipad-bezel { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
 
-/* Real tablets (touch, ≥1024px): drop the frame and fill the screen. */
-@media (min-width: 1024px) and (pointer: coarse) {
+/* Real tablets (touch, ≥1024px) and anything narrower than 900px: drop the frame and fill the screen. */
+@media (min-width: 1024px) and (pointer: coarse), (max-width: 899px) {
   .ipad-stage { display: block; background: var(--bg-canvas); }
   .ipad-scale, .ipad-device { width: 100%; height: 100dvh; transform: none; }
   .ipad-screen { position: relative; inset: 0; width: 100%; height: 100dvh; border-radius: 0; }

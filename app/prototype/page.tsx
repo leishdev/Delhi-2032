@@ -11,7 +11,7 @@ const experiences: Experience[] = [
   { href: "/athlete", title: "Athlete app", device: "iPhone · 5 screens", about: "My day, call-room countdown and checklist, travel and village.", ready: true },
   { href: "/watch", title: "Apple Watch", device: "6 screens", about: "Call room, bus, readiness, check-in, directions and live score.", ready: true },
   { href: "/prototype/components", title: "Components", device: "Shared UI", about: "Buttons, tiles, rows, toggles and tab bars from the Figma library.", ready: true },
-  { href: "/coach", title: "Coach dashboard", device: "iPad · 2 screens", about: "Squad overview and athlete debrief.", ready: false },
+  { href: "/coach", title: "Coach dashboard", device: "iPad · 2 screens + 3 extras", about: "Squad overview, athlete live view and debrief, schedule, entries and messages.", ready: true },
   { href: "/", title: "Website", device: "Responsive", about: "Home, event page and ticket checkout.", ready: false },
 ];
 
