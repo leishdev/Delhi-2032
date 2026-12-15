@@ -30,11 +30,11 @@ export default function Squad() {
       <div className="flex items-start gap-4 narrow:flex-col narrow:items-stretch">
         <section aria-labelledby="today-h" className="min-w-0 flex-1 overflow-x-auto rounded-[24px] bg-surface">
           <h2 id="today-h" className="sr-only">Today</h2>
-          <table className="w-full min-w-[560px] border-collapse text-left">
+          <table className="w-full min-w-[560px] narrow:min-w-0 border-collapse text-left">
             <thead>
               <tr className="t-footnote text-ink-2">
                 <th scope="col" className="px-5 pt-4 pb-3 font-normal">Athlete</th>
-                <th scope="col" className="pt-4 pb-3 font-normal">Event</th>
+                <th scope="col" className="pt-4 pb-3 font-normal narrow:hidden">Event</th>
                 <th scope="col" className="pt-4 pb-3 font-normal">Status</th>
                 <th scope="col" className="pt-4 pr-5 pb-3 text-right font-normal">Ready</th>
               </tr>
@@ -51,7 +51,7 @@ export default function Squad() {
                       <span className="t-subhead-strong whitespace-nowrap">{a.name}</span>
                     </Link>
                   </th>
-                  <td className="t-subhead py-3 whitespace-nowrap">{a.slot}</td>
+                  <td className="t-subhead py-3 whitespace-nowrap narrow:hidden">{a.slot}</td>
                   <td className={`t-subhead-strong py-3 whitespace-nowrap ${toneClass[a.tone]}`}>{a.status}</td>
                   <td className="t-subhead-strong py-3 pr-5 text-right">
                     {a.ready ?? <span aria-label="No reading">—</span>}
